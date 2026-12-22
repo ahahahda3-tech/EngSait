@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PANDA — уровни: английский, JavaScript, Go</title>
+<script>try{var _s=JSON.parse(localStorage.getItem('panda-levels-v1'));if(_s&&_s.theme)document.documentElement.dataset.theme=_s.theme;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0b; --ink2:#16161a; --graphite:#26262b; --steel:#4a4a52; --gray:#7c7c85;
+  --silver:#b6b6bd; --line:#dcdce1; --mist:#e9e9ed; --paper:#f4f4f6; --white:#fff;
+  --code:#101013; --code2:#1a1a1f; --code-line:#2c2c33;
+  --header-bg:rgba(244,244,246,.9); --scrim:rgba(10,10,11,.42);
+  --grid-c:rgba(10,10,11,.045); --glow-c:rgba(10,10,11,.10); --glow-c2:rgba(10,10,11,.07);
+  --ring-sh:rgba(10,10,11,.07); --cell-b:rgba(10,10,11,.05);
+  --grain-blend:multiply; --grain-op:.035;
+  --panda-a:#0a0a0b; --panda-b:#ffffff;
+  --sh1:0 1px 2px rgba(10,10,11,.05),0 6px 18px rgba(10,10,11,.05);
+  --sh2:0 2px 6px rgba(10,10,11,.07),0 18px 44px rgba(10,10,11,.09);
+  --disp:'Inter Tight',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --nav:66px; --r:12px; color-scheme:light;
+}
+[data-theme="gray"]{
+  --ink:#101013; --ink2:#1c1c21; --graphite:#2c2c33; --steel:#43434b; --gray:#5f5f68;
+  --silver:#8f8f99; --line:#a7a7b1; --mist:#b9b9c2; --paper:#c6c6cd; --white:#dedee3;
+  --header-bg:rgba(198,198,205,.9); --scrim:rgba(16,16,19,.45);
+  --grid-c:rgba(16,16,19,.06); --glow-c:rgba(16,16,19,.12); --glow-c2:rgba(16,16,19,.08);
+  --ring-sh:rgba(16,16,19,.10); --cell-b:rgba(16,16,19,.08);
+  --sh1:0 1px 2px rgba(16,16,19,.08),0 6px 18px rgba(16,16,19,.08);
+  --sh2:0 2px 6px rgba(16,16,19,.10),0 18px 44px rgba(16,16,19,.12);
+}
+[data-theme="dark"]{
+  --ink:#f2f2f4; --ink2:#e4e4e8; --graphite:#d6d6dc; --steel:#b0b0b8; --gray:#8f8f98;
+  --silver:#5a5a63; --line:#2e2e35; --mist:#232329; --paper:#0c0c0e; --white:#17171b;
+  --code:#0f0f12; --code2:#1a1a20; --code-line:#2c2c33;
+  --header-bg:rgba(12,12,14,.88); --scrim:rgba(0,0,0,.62);
+  --grid-c:rgba(255,255,255,.045); --glow-c:rgba(255,255,255,.06); --glow-c2:rgba(255,255,255,.04);
+  --ring-sh:rgba(255,255,255,.09); --cell-b:rgba(255,255,255,.06);
+  --grain-blend:soft-light; --grain-op:.05;
+  --panda-a:#f2f2f4; --panda-b:#141418;
+  --sh1:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.45);
+  --sh2:0 2px 6px rgba(0,0,0,.55),0 18px 44px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  scrollbar-color:var(--steel) var(--mist);scrollbar-width:thin}
+body,header,.card,.panel,.pill,.icon-btn,.tag,.node,.lvl-card,.heat-cell,.modal-box,.continue,.toast,#drawer,footer,.field,.search,.dir,.pstat,.theme-seg{
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--mist);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:var(--steel);border:3px solid var(--mist);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+::selection{background:var(--ink);color:var(--white)}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,.disp{font-family:var(--disp);letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}.ic.lg{width:24px;height:24px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 26px}
+.hide{display:none!important}
+.pd{fill:var(--panda-a)}.pl{fill:var(--panda-b)}.ps{stroke:var(--panda-a)}
+
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(to right,var(--grid-c) 1px,transparent 1px);background-size:88px 100%}
+.bg-glow{position:absolute;border-radius:50%;filter:blur(90px)}
+.bg-glow.g1{width:620px;height:620px;left:-180px;top:-200px;background:radial-gradient(circle,var(--glow-c),transparent 68%);animation:float1 26s ease-in-out infinite alternate}
+.bg-glow.g2{width:520px;height:520px;right:-160px;top:24%;background:radial-gradient(circle,var(--glow-c2),transparent 68%);animation:float2 32s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(70px,60px) scale(1.12)}}
+@keyframes float2{to{transform:translate(-60px,80px) scale(.9)}}
+.grain{position:fixed;inset:-40px;z-index:1;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:var(--grain-blend);
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>')}
+
+header{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;background:var(--header-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{height:100%;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo svg{width:34px;height:34px}
+.logo-t{line-height:1}
+.logo-t b{font-family:var(--disp);font-weight:900;font-size:18px;letter-spacing:.06em;display:block}
+.logo-t span{font-size:9.5px;letter-spacing:.22em;color:var(--gray);font-weight:600;text-transform:uppercase}
+nav.main{display:flex;gap:2px;margin-left:12px}
+nav.main a{padding:8px 13px;border-radius:8px;font-weight:600;font-size:13.5px;color:var(--steel);transition:.16s;border:1px solid transparent}
+nav.main a:hover{color:var(--ink);background:var(--mist)}
+nav.main a.on{color:var(--ink);background:var(--white);border-color:var(--line);box-shadow:var(--sh1)}
+.hstats{display:flex;align-items:center;gap:8px;margin-left:auto}
+.pill{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);background:var(--white);border-radius:9px;font-weight:700;font-size:12.5px;font-family:var(--disp)}
+.pill .ic{width:15px;height:15px;color:var(--steel)}
+.pill b{font-variant-numeric:tabular-nums}
+.pill.bump{animation:bump .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.demo-tag{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);border:1px dashed var(--silver);padding:4px 8px;border-radius:6px}
+.theme-seg{display:flex;gap:3px;padding:3px;border:1px solid var(--line);background:var(--white);border-radius:10px;height:34px;align-items:center}
+.sw{width:26px;height:26px;border-radius:7px;border:1px solid transparent;display:flex;align-items:center;justify-content:center;transition:.15s}
+.sw i{width:13px;height:13px;border-radius:50%;border:1px solid var(--silver)}
+.sw.light i{background:#ffffff}
+.sw.gray i{background:#b9b9c2}
+.sw.dark i{background:#101013;border-color:#4a4a52}
+.sw:hover{background:var(--mist)}
+.sw.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);background:var(--white);border-radius:9px;display:flex;align-items:center;justify-content:center;transition:.16s;color:var(--steel)}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink)}
+.icon-btn.off{color:var(--gray)}
+#menuBtn{display:none}
+#drawer{position:fixed;top:var(--nav);left:0;right:0;z-index:59;background:var(--white);border-bottom:1px solid var(--line);padding:14px 26px 18px;display:none;flex-direction:column;gap:4px;box-shadow:var(--sh2)}
+#drawer.open{display:flex}
+#drawer a{padding:11px 12px;border-radius:9px;font-weight:600;border:1px solid transparent}
+#drawer a.on{background:var(--paper);border-color:var(--line)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:10px;
+  border:1px solid var(--ink);background:var(--white);color:var(--ink);font-family:var(--disp);font-weight:700;font-size:14px;
+  transition:transform .14s,background .16s,color .16s,box-shadow .16s;white-space:nowrap}
+.btn:hover{background:var(--mist);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);color:var(--white);box-shadow:0 2px 0 var(--graphite),0 10px 24px rgba(10,10,11,.18)}
+.btn.solid:hover{background:var(--graphite)}
+.btn.ghost{border-color:var(--line);color:var(--steel)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.btn.sm{height:36px;padding:0 14px;font-size:12.5px;border-radius:8px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.4;pointer-events:none}
+.mini{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;border:1px solid var(--line);border-radius:7px;background:var(--white);font-size:11px;font-weight:700;color:var(--steel);transition:.15s}
+.mini:hover{border-color:var(--ink);color:var(--ink)}
+.mini:disabled{opacity:.35;pointer-events:none}
+
+main{position:relative;z-index:2;padding-top:var(--nav);min-height:100vh}
+.view{animation:viewIn .38s cubic-bezier(.2,.8,.25,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}}
+.sec{padding:52px 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.kicker::before{content:"";width:22px;height:1px;background:var(--silver)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:5px;font-size:10.5px;font-weight:700;color:var(--gray);letter-spacing:.04em;text-transform:uppercase}
+.tag.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.tag.line{border-style:dashed}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.8,.25,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.muted{color:var(--gray)}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums}
+
+.hero{padding:64px 0 44px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:900;line-height:.98;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gray)}
+.hero p.lead{font-size:17px;color:var(--steel);max-width:540px;margin-bottom:26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.hero-facts{display:flex;gap:30px;flex-wrap:wrap}
+.fact b{display:block;font-family:var(--disp);font-weight:900;font-size:26px;line-height:1.1}
+.fact span{font-size:11.5px;color:var(--gray);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.panda-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px;
+  border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--white),var(--paper));box-shadow:var(--sh2);overflow:hidden}
+.panda-stage::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--mist) 1px,transparent 1px),linear-gradient(90deg,var(--mist) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.7}
+.panda-stage svg.big{position:relative;width:190px;height:190px;animation:pandaFloat 6s ease-in-out infinite}
+@keyframes pandaFloat{50%{transform:translateY(-8px)}}
+.panda-stage .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}97%{transform:scaleY(1)}}
+.stage-tag{position:absolute;font-family:var(--mono);font-size:10.5px;color:var(--steel);background:var(--white);border:1px solid var(--line);padding:5px 9px;border-radius:6px}
+.stage-tag.t1{left:16px;top:18px}.stage-tag.t2{right:16px;top:44px}.stage-tag.t3{left:24px;bottom:22px}
+
+.continue{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 24px;border:1px solid var(--ink);border-radius:14px;background:var(--ink);color:var(--white);box-shadow:var(--sh2)}
+.continue .cnum{width:56px;height:56px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:900;font-size:20px}
+.continue .ck{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);font-weight:700}
+.continue h3{font-size:21px;font-weight:800;margin:3px 0 4px}
+.continue p{font-size:13px;color:var(--silver)}
+.continue .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.continue .btn:hover{background:var(--mist)}
+
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.track-card{padding:22px;display:flex;flex-direction:column;gap:14px;transition:.2s;cursor:pointer;text-align:left}
+.track-card:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--silver)}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.tc-code{font-family:var(--disp);font-weight:900;font-size:13px;letter-spacing:.14em;border:1px solid var(--ink);padding:5px 9px;border-radius:6px}
+.ring{width:56px;height:56px;flex:none}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--mist)}
+.ring .fg{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.25,1)}
+.ring text{font-family:var(--disp);font-weight:800;font-size:15px;fill:var(--ink)}
+.track-card h3{font-size:19px;font-weight:800}
+.track-card p{font-size:13px;color:var(--gray);min-height:38px}
+.tc-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--steel);border-top:1px solid var(--line);padding-top:12px}
+.bar{height:6px;border-radius:4px;background:var(--mist);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.25,1)}
+
+.cols2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.steps{padding:24px}
+.step{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0;padding-bottom:0}
+.step b.n{width:30px;height:30px;flex:none;border:1px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:13px}
+.step h4{font-size:14.5px;font-weight:700;margin-bottom:2px}
+.step p{font-size:13px;color:var(--gray)}
+.panel{padding:24px}
+.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.panel-h h3{font-size:14px;font-weight:700;letter-spacing:.02em}
+.act-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--mist);font-size:13px}
+.act-row:last-child{border-bottom:0}
+.act-row .an{width:26px;height:26px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:11px;font-weight:700;flex:none}
+.act-row .at{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.act-row .av{font-family:var(--disp);font-weight:700;font-size:12.5px}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:10px;color:var(--gray);font-size:13px;text-align:center}
+
+.page-head{padding:38px 0 22px}
+.page-head h1{font-size:clamp(28px,4vw,44px);font-weight:900;margin:12px 0 8px}
+.page-head p{color:var(--gray);max-width:640px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid var(--line);background:var(--white);border-radius:10px;font-family:var(--disp);font-weight:700;font-size:14px;transition:.16s}
+.tab:hover{border-color:var(--silver)}
+.tab.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.tab .cnt{font-size:11.5px;font-family:var(--mono);opacity:.7}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid var(--line);background:var(--white);border-radius:12px;margin-bottom:22px}
+.search{display:flex;align-items:center;gap:9px;flex:1;min-width:230px;height:40px;padding:0 13px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.search:focus-within{border-color:var(--ink);background:var(--white)}
+.search input{flex:1;border:none;background:none;outline:none;font-size:13.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--white);font-size:12.5px;font-weight:600;color:var(--steel);transition:.15s}
+.chip:hover{border-color:var(--silver)}
+.chip.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+select.sel{height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--white);font-size:12.5px;font-weight:600;cursor:pointer}
+.module{margin-bottom:30px}
+.mod-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mod-head .mi{font-family:var(--mono);font-size:11px;color:var(--gray)}
+.mod-head h3{font-size:16px;font-weight:800}
+.mod-head .bar{flex:1;max-width:180px}
+.mod-head .mp{font-family:var(--disp);font-size:12px;font-weight:700;color:var(--steel)}
+.path{position:relative;padding-left:52px}
+.path::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.lvl{position:relative;margin-bottom:12px}
+.node{position:absolute;left:-52px;top:20px;width:40px;height:40px;border-radius:11px;border:2px solid var(--line);background:var(--white);
+  display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:14px;color:var(--gray);z-index:2;transition:.2s}
+.lvl.done .node{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.lvl.open .node{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 4px var(--ring-sh)}
+.lvl.lock .node{border-style:dashed}
+.lvl-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--white);transition:.18s}
+.lvl-card:hover{border-color:var(--silver);box-shadow:var(--sh1);transform:translateX(2px)}
+.lvl.lock .lvl-card{background:var(--paper);opacity:.72}
+.lvl.lock .lvl-card:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.lvl-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.lvl-title h4{font-size:16px;font-weight:700}
+.lvl-sum{font-size:13px;color:var(--gray);margin-bottom:9px}
+.lvl-tags{display:flex;gap:6px;flex-wrap:wrap}
+.lvl-right{display:flex;align-items:center;gap:16px}
+.lvl-score{text-align:right}
+.lvl-score b{display:block;font-family:var(--disp);font-weight:800;font-size:17px}
+.lvl-score span{font-size:10.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+.lesson-head{display:flex;align-items:center;gap:16px;padding:18px 0;flex-wrap:wrap}
+.lesson-head .lh-t{flex:1;min-width:200px}
+.lesson-head h2{font-size:20px;font-weight:800}
+.lesson-head .lh-k{font-size:11px;color:var(--gray);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.dots{display:flex;gap:5px;align-items:center}
+.dot{width:26px;height:5px;border-radius:3px;background:var(--mist);transition:.3s}
+.dot.done{background:var(--steel)}
+.dot.now{background:var(--ink);width:38px}
+.dot.bad{background:var(--silver);border:1px solid var(--steel)}
+.lesson-grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start;padding-bottom:40px}
+.theory{padding:22px;position:sticky;top:calc(var(--nav) + 16px)}
+.theory h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+.theory p.intro{font-size:13.5px;color:var(--steel);margin-bottom:14px}
+.ex-block{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:12px;margin-bottom:14px}
+.ex-line{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:4px 0;font-size:13px}
+.ex-line span{flex:1}
+.rules{list-style:none;display:flex;flex-direction:column;gap:8px}
+.rules li{position:relative;padding-left:18px;font-size:13px;color:var(--steel)}
+.rules li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:1px;background:var(--ink)}
+.codeblock{background:var(--code);color:#e8e8ea;border:1px solid var(--code-line);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.7;overflow-x:auto;
+  scrollbar-color:var(--steel) var(--code2);scrollbar-width:thin;white-space:pre}
+.codeblock::-webkit-scrollbar{height:9px}
+.codeblock::-webkit-scrollbar-track{background:var(--code2)}
+.codeblock::-webkit-scrollbar-thumb{background:var(--steel);border:2px solid var(--code2);border-radius:6px}
+.codeblock .blank{display:inline-block;min-width:90px;border-bottom:1.5px dashed var(--silver);background:rgba(255,255,255,.07);color:#fff;
+  font-family:var(--mono);font-size:12.5px;padding:1px 7px;outline:none;border-radius:3px 3px 0 0}
+.codeblock .blank:focus{border-bottom-color:#fff;background:rgba(255,255,255,.14)}
+.ex-card{padding:26px}
+.ex-k{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.ex-k .kt{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.ex-q{font-size:19px;font-weight:700;font-family:var(--disp);line-height:1.35;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);text-align:left;transition:.15s;font-size:14.5px}
+.opt:hover{border-color:var(--steel);background:var(--paper)}
+.opt .ok{width:24px;height:24px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--gray);flex:none}
+.opt.sel{border-color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.sel .ok{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.opt.good{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.bad{border-style:dashed;border-color:var(--steel);opacity:.75}
+.opt.mono{font-family:var(--mono);font-size:13.5px}
+.field{width:100%;height:50px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);outline:none;font-size:15px;transition:.15s}
+.field:focus{border-color:var(--ink);background:var(--white);box-shadow:0 0 0 3px var(--ring-sh)}
+.field.mono{font-family:var(--mono);font-size:14px}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.token{height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--white);font-family:var(--mono);font-size:13px;transition:.15s}
+.token:hover{border-color:var(--ink);transform:translateY(-1px)}
+.token.used{opacity:.28;pointer-events:none}
+.answer-row{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1px dashed var(--silver);border-radius:10px;background:var(--paper)}
+.answer-row .token{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.answer-row .ph{font-size:13px;color:var(--gray);padding:0 6px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mitem{display:flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--white);font-size:13.5px;text-align:left;transition:.15s}
+.mitem:hover{border-color:var(--steel)}
+.mitem.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mitem.paired{background:var(--paper)}
+.mitem .mn{width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;flex:none}
+.mitem.paired .mn{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.editor{border:1px solid var(--code-line);border-radius:11px;overflow:hidden;background:var(--code)}
+.ed-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--code-line);background:var(--code2)}
+.ed-bar .fn{font-family:var(--mono);font-size:11.5px;color:#b6b6bd}
+.ed-bar .mini{background:transparent;border-color:var(--code-line);color:#b6b6bd}
+.ed-bar .mini:hover{border-color:#b6b6bd;color:#fff}
+textarea.code{width:100%;min-height:190px;padding:14px 16px;background:var(--code);color:#ececed;border:none;outline:none;
+  font-family:var(--mono);font-size:13px;line-height:1.75;resize:vertical;tab-size:2;
+  scrollbar-color:var(--steel) var(--code2);scrollbar-width:thin}
+textarea.code::-webkit-scrollbar{width:10px}
+textarea.code::-webkit-scrollbar-track{background:var(--code2)}
+textarea.code::-webkit-scrollbar-thumb{background:var(--steel);border:2px solid var(--code2);border-radius:6px}
+.tests{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tests-h{padding:9px 13px;background:var(--paper);border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.test{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid var(--mist);font-family:var(--mono);font-size:12px}
+.test:last-child{border-bottom:0}
+.test .ts{width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.test.pass .ts{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.test.fail .ts{border-style:dashed;border-color:var(--steel)}
+.test .tg{color:var(--gray)}
+.test .tg b{color:var(--ink)}
+.console{margin-top:12px;background:var(--code);color:#dcdce0;border:1px solid var(--code-line);border-radius:9px;padding:11px 14px;font-family:var(--mono);font-size:12px;white-space:pre-wrap}
+.fb{margin-top:18px;padding:16px 18px;border-radius:11px;border:1px solid var(--line);display:flex;gap:13px;align-items:flex-start;animation:fbIn .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}}
+.fb.ok{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.fb.no{background:var(--white);border-style:dashed;border-color:var(--steel)}
+.fb .fi{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid currentColor}
+.fb h4{font-size:14px;font-weight:800;margin-bottom:3px;font-family:var(--disp)}
+.fb p{font-size:13px;opacity:.85}
+.fb .ans{font-family:var(--mono);font-size:12.5px;margin-top:6px;padding:6px 9px;border-radius:6px;background:color-mix(in srgb,currentColor 10%,transparent);display:inline-block}
+.lesson-foot{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lesson-foot .kbd{margin-left:auto;font-size:11.5px;color:var(--gray)}
+.kbd b{font-family:var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:11px;background:var(--white);color:var(--steel)}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
+.hintbox{margin-top:14px;padding:12px 15px;border:1px dashed var(--silver);border-radius:9px;background:var(--paper);font-size:13px;color:var(--steel)}
+
+.result{max-width:720px;margin:0 auto;padding:44px 0 60px}
+.res-card{padding:34px;text-align:center}
+.res-ring{width:132px;height:132px;margin:0 auto 18px}
+.res-ring circle{fill:none;stroke-width:8}
+.res-ring .bg{stroke:var(--mist)}
+.res-ring .fg{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1)}
+.res-ring text.big{font-family:var(--disp);font-weight:900;font-size:30px;fill:var(--ink)}
+.res-ring text.sub{font-family:var(--body);font-size:10px;fill:var(--gray);letter-spacing:.1em}
+.res-card h2{font-size:26px;font-weight:900;margin-bottom:6px}
+.res-card p.sub{color:var(--gray);margin-bottom:22px}
+.res-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.rs{padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.rs b{display:block;font-family:var(--disp);font-weight:900;font-size:20px}
+.rs span{font-size:10.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.res-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.miss{text-align:left;margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.miss h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+.miss-item{padding:12px 14px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;font-size:13px}
+.miss-item .mq{font-weight:600;margin-bottom:4px}
+.miss-item .ma{font-family:var(--mono);font-size:12.5px;color:var(--steel)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat{padding:22px}
+.stat .sk{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-size:34px;line-height:1.1;margin-top:8px}
+.stat .sn{font-size:12px;color:var(--gray);margin-top:4px}
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dir{padding:18px;border:1px solid var(--line);border-radius:11px;background:var(--paper);display:flex;flex-direction:column;gap:12px}
+.tp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tp-top b{font-family:var(--disp);font-size:15px;font-weight:800}
+.tp-top span{font-size:12px;color:var(--gray);font-family:var(--mono);white-space:nowrap}
+.dir-mods{display:flex;gap:6px;flex-wrap:wrap}
+.dir .mini{align-self:flex-start}
+.pstats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.pstat{border:1px solid var(--line);border-radius:10px;padding:11px 16px;background:var(--paper)}
+.pstat b{display:block;font-family:var(--disp);font-weight:900;font-size:19px;line-height:1.2}
+.pstat span{font-size:10.5px;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.heat-scroll{overflow-x:auto;padding-bottom:8px;scrollbar-color:var(--steel) var(--mist);scrollbar-width:thin}
+.heat-scroll::-webkit-scrollbar{height:10px}
+.heat-scroll::-webkit-scrollbar-track{background:var(--mist);border-radius:6px}
+.heat-scroll::-webkit-scrollbar-thumb{background:var(--steel);border:2px solid var(--mist);border-radius:6px}
+.heat-scroll::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+.heat-wrap{min-width:max-content}
+.heat-months{display:flex;margin-left:38px;margin-bottom:7px}
+.heat-month{width:30px;flex:none;font-size:10px;color:var(--gray);font-weight:700;white-space:nowrap}
+.heat-body{display:flex;gap:10px}
+.heat-days{display:flex;flex-direction:column;gap:6px;width:28px;flex:none}
+.heat-day{height:24px;display:flex;align-items:center;font-size:10px;color:var(--gray);font-weight:700}
+.heat-cols{display:flex;gap:6px}
+.heat-col{display:flex;flex-direction:column;gap:6px}
+.heat-cell{width:24px;height:24px;border-radius:6px;background:var(--mist);border:1px solid var(--cell-b)}
+.heat-cell.l1{background:var(--silver)}.heat-cell.l2{background:var(--gray)}.heat-cell.l3{background:var(--steel)}.heat-cell.l4{background:var(--ink)}
+.heat-cell.future{opacity:.3}
+.heat-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray);margin-top:12px}
+.heat-legend .heat-cell{width:14px;height:14px;border-radius:4px}
+.track-prog{padding:16px 0;border-bottom:1px solid var(--mist)}
+.track-prog:last-child{border-bottom:0}
+
+#modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:22px;background:var(--scrim);backdrop-filter:blur(4px)}
+#modal.open{display:flex}
+.modal-box{width:min(440px,100%);background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--sh2);animation:fbIn .28s}
+.modal-box h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.modal-box p{font-size:13.5px;color:var(--gray);margin-bottom:20px}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end}
+#toasts{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;flex-direction:column;gap:9px}
+.toast{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--white);border-radius:11px;padding:13px 17px;font-size:13.5px;font-weight:600;box-shadow:var(--sh2);max-width:360px;animation:tIn .32s cubic-bezier(.2,.9,.3,1.15)}
+.toast.out{animation:tOut .28s forwards}
+.toast button{color:var(--white);border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700}
+.toast button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+@keyframes tIn{from{opacity:0;transform:translateX(50px)}}
+@keyframes tOut{to{opacity:0;transform:translateX(50px)}}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--line);background:var(--white);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;padding-top:24px;padding-bottom:28px}
+footer p{font-size:12px;color:var(--gray);max-width:620px}
+footer .fl{display:flex;gap:16px;font-size:12.5px;font-weight:600;color:var(--steel)}
+footer .fl a:hover{color:var(--ink)}
+
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .panda-stage{min-height:250px}
+  .tracks{grid-template-columns:1fr}
+  .cols2{grid-template-columns:1fr}
+  .lesson-grid{grid-template-columns:1fr}
+  .theory{position:static}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .dirs{grid-template-columns:1fr}
+  nav.main{display:none}
+  #menuBtn{display:flex}
+  .hstats .pill.hide-sm{display:none}
+}
+@media(max-width:680px){
+  .wrap{padding:0 16px}
+  .sec{padding:36px 0}
+  .hero{padding:34px 0 26px}
+  .continue{grid-template-columns:1fr;text-align:left}
+  .continue .cnum{display:none}
+  .lvl-card{grid-template-columns:1fr}
+  .lvl-right{justify-content:space-between}
+  .path{padding-left:42px}.node{left:-42px;width:34px;height:34px}
+  .path::before{left:16px}
+  .res-stats{grid-template-columns:1fr 1fr}
+  .match{grid-template-columns:1fr}
+  .ex-card{padding:18px}
+  .demo-tag{display:none}
+  .lesson-foot .kbd{display:none}
+  .hstats{gap:6px}
+  header .wrap{gap:10px}
+  .theme-seg{height:32px}
+  .sw{width:23px;height:23px}
+  .xp-s{display:none}
+  .pill{padding:0 10px}
+}
+@media(max-width:430px){.logo-t{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 10 5 4M21 10l-5 4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5 4.2 5 9a5 5 0 0 1-10 0c0-2 1-3.4 1-3.4S8.5 11 10 11c0-3 2-5.5 2-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 17.5h5M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.7 4.5"/><path d="M20 4v6h-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></symbol>
+</svg>
+
+<div class="bg-layer"><div class="bg-grid"></div><div class="bg-glow g1"></div><div class="bg-glow g2"></div></div>
+<div class="grain"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#/overview" aria-label="PANDA — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="pd" cx="14" cy="16" r="9.5"/><circle class="pd" cx="50" cy="16" r="9.5"/>
+        <ellipse class="pl ps" cx="32" cy="35" rx="24" ry="22" stroke-width="2.6"/>
+        <ellipse class="pd" cx="21" cy="31" rx="8" ry="9.6" transform="rotate(-16 21 31)"/>
+        <ellipse class="pd" cx="43" cy="31" rx="8" ry="9.6" transform="rotate(16 43 31)"/>
+        <circle class="pl" cx="22.5" cy="30.5" r="3"/><circle class="pl" cx="41.5" cy="30.5" r="3"/>
+        <circle class="pd" cx="23" cy="31" r="1.4"/><circle class="pd" cx="41" cy="31" r="1.4"/>
+        <ellipse class="pd" cx="32" cy="43" rx="4.6" ry="3.2"/>
+        <path class="ps" d="M32 46v2.6M32 48.6q-3.6 3-6.4.4M32 48.6q3.6 3 6.4.4" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-t"><b>PANDA</b><span>English · JS · Go</span></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#/overview" data-r="overview">Обзор</a>
+      <a href="#/levels/en" data-r="levels">Уровни</a>
+      <a href="#/practice" data-r="practice">Тренировка</a>
+      <a href="#/progress" data-r="progress">Прогресс</a>
+    </nav>
+    <div class="hstats">
+      <span class="demo-tag" id="demoTag">Демо-профиль</span>
+      <span class="pill" id="xpPill" title="Опыт"><svg class="ic"><use href="#i-star"/></svg><b id="xpVal">0</b><span class="xp-s">&nbsp;XP</span></span>
+      <span class="pill hide-sm" id="streakPill" title="Серия дней"><svg class="ic"><use href="#i-flame"/></svg><b id="streakVal">0</b></span>
+      <div class="theme-seg" role="group" aria-label="Тема оформления">
+        <button class="sw light" data-act="theme" data-theme="light" title="Белая тема" aria-label="Белая тема" aria-pressed="false"><i></i></button>
+        <button class="sw gray" data-act="theme" data-theme="gray" title="Серая тема" aria-label="Серая тема" aria-pressed="false"><i></i></button>
+        <button class="sw dark" data-act="theme" data-theme="dark" title="Чёрная тема" aria-label="Чёрная тема" aria-pressed="false"><i></i></button>
+      </div>
+      <button class="icon-btn" id="soundBtn" aria-pressed="true" title="Произношение: включено"><svg class="ic" id="soundIcon"><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="drawer">
+  <a href="#/overview" data-r="overview">Обзор</a>
+  <a href="#/levels/en" data-r="levels">Уровни</a>
+  <a href="#/practice" data-r="practice">Тренировка</a>
+  <a href="#/progress" data-r="progress">Прогресс</a>
+</div>
+
+<main><div id="app"></div></main>
+
+<footer>
+  <div class="wrap">
+    <p>PANDA — учебный прототип: 36 уровней по английскому, JavaScript и Go. Прогресс и выбранная тема хранятся локально в браузере. JavaScript-задания выполняются в изолированном воркере, задания Go и английского проверяются по эталонным ответам.</p>
+    <div class="fl"><a href="#/levels/en">Уровни</a><a href="#/practice">Тренировка</a><a href="#/progress">Прогресс</a></div>
+  </div>
+</footer>
+
+<div id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const norm=s=>String(s).toLowerCase().trim().replace(/ё/g,'е').replace(/[’`]/g,"'").replace(/[.,!?;:]+$/,'').replace(/\s+/g,' ');
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const icon=(n,cls)=>'<svg class="ic '+(cls||'')+'"><use href="#i-'+n+'"/></svg>';
+function shuffle(arr,seed){const a=arr.slice();let s=seed||1;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const c=(q,o,a,w)=>({t:'choice',q,o,a,w});
+const p=(q,code,o,a,w)=>({t:'output',q,code,o,a,w});
+const inp=(q,acc,w,ph)=>({t:'input',q,acc:Array.isArray(acc)?acc:[acc],w,ph:ph||'Ответ одним словом или фразой'});
+const fill=(q,code,acc,w)=>({t:'fill',q,code,acc:Array.isArray(acc)?acc:[acc],w});
+const ord=(q,toks,w)=>({t:'order',q,toks,w});
+const mt=(q,pairs,w)=>({t:'match',q,pairs,w});
+const code=(q,starter,tests,w)=>({t:'code',q,starter,tests,w});
+
+const TRACKS=[
+ {id:'en',code:'EN',name:'Английский',desc:'Грамматика и техническая лексика: от артиклей до чтения документации.',
+  modules:['Основы A1','Повседневность A2','Работа и код B1','Технический B1+']},
+ {id:'js',code:'JS',name:'JavaScript',desc:'Синтаксис, функции, массивы, асинхронность и живые задачи с тестами.',
+  modules:['Синтаксис','Функции и массивы','Асинхронность','Практика']},
+ {id:'go',code:'GO',name:'Go',desc:'Типы, слайсы, структуры, интерфейсы, ошибки и конкурентность.',
+  modules:['Основы Go','Управление','Структуры','Конкурентность']}
+];
+const TRACK_BY={};TRACKS.forEach(t=>TRACK_BY[t.id]=t);
+const LEVELS=[];
+function Lv(track,n,title,sum,xp,diff,intro,examples,rules,exs){
+  LEVELS.push({id:track+'-'+n,track,n,title,sum,xp,diff,intro,examples,rules,exs,mod:Math.floor((n-1)/3)});
+}
+
+Lv('en',1,'Артикли a / an / the','Первое упоминание, гласный звук, конкретность',40,1,
+ 'Артикль показывает, известен ли предмет собеседнику. a/an — «какой-то один», the — «тот самый».',
+ ['a book — какая-то книга','an hour — час (звук начинается с гласного)','the book — та самая книга'],
+ ['a/an ставится перед исчисляемым существительным в единственном числе','an — перед гласным звуком, не перед гласной буквой','the — если предмет уже упомянут или уникален'],
+ [c('___ apple a day keeps the doctor away.',['a','an','the','без артикля'],1,'apple начинается с гласного звука — an.'),
+  inp('She is ___ engineer.','an','engineer начинается с гласного звука.'),
+  c('I bought a book. ___ book is about Go.',['A','An','The','Без артикля'],2,'Второе упоминание — предмет уже известен, нужен the.'),
+  ord('Собери предложение',['The','server','returns','an','error'],'The server returns an error.')]);
+Lv('en',2,'Глагол to be','am / is / are, отрицание и вопросы',40,1,
+ 'to be связывает подлежащее с признаком. Форма зависит от лица и числа.',
+ ['I am a developer — я разработчик','He is busy — он занят','They are ready — они готовы'],
+ ['am — только с I; is — he/she/it; are — you/we/they','отрицание: am not / is not / are not','вопрос: форма to be ставится перед подлежащим'],
+ [c('They ___ ready for the release.',['am','is','are','be'],2,'they требует are.'),
+  inp('I ___ a backend developer.','am','С местоимением I используется am.'),
+  ord('Собери вопрос',['Is','the','build','ready','?'],'Is the build ready?'),
+  inp('Сократи: he is not here',['he isn\'t here',"he's not here"],"Возможны два варианта: he isn't here или he's not here.")]);
+Lv('en',3,'Present Simple','Регулярные действия и третье лицо',45,1,
+ 'Present Simple описывает привычки, факты и расписания.',
+ ['He writes code every day','Do you speak English?','She does not run tests'],
+ ['в третьем лице единственного числа добавляется -s','вопрос и отрицание строятся с do/does','после does основной глагол стоит без -s'],
+ [c('He ___ code every day.',['write','writes','writing','is write'],1,'Третье лицо единственного числа: writes.'),
+  inp('___ you speak English?','do','Подлежащее you — вспомогательный глагол do.'),
+  c("She doesn't ___ tests.",['write','writes','wrote','writing'],0,'После does not глагол без окончания -s.'),
+  ord('Собери вопрос',['Does','the','API','return','JSON','?'],'Does the API return JSON?')]);
+Lv('en',4,'Present Continuous','Действие прямо сейчас',45,1,
+ 'Present Continuous описывает процесс в момент речи или временную ситуацию.',
+ ['We are debugging right now','The service is running','I am learning English'],
+ ['форма: am/is/are + глагол с -ing','маркеры: now, right now, at the moment','глаголы состояния (know, want) обычно не используются'],
+ [c('We ___ debugging right now.',['is','am','are','be'],2,'we требует are.'),
+  inp('The service is ___ (run) now.','running','Короткий глагол с ударной гласной удваивает согласную: running.'),
+  c('I ___ English at the moment.',['learn','am learning','learns','learning'],1,'Процесс сейчас: am learning.'),
+  ord('Собери предложение',['The','tests','are','running','now'],'The tests are running now.')]);
+Lv('en',5,'Past Simple','Завершённое действие в прошлом',50,2,
+ 'Past Simple описывает законченное действие с указанным временем в прошлом.',
+ ['I fixed the bug yesterday','They went to the meeting','Did you write the report?'],
+ ['правильные глаголы получают -ed','неправильные берут вторую форму: go — went','вопрос и отрицание: did + основная форма'],
+ [inp('Yesterday I ___ (fix) the bug.','fixed','Правильный глагол: fix + ed.'),
+  c('They ___ to the meeting last week.',['go','went','gone','going'],1,'Вторая форма go — went.'),
+  inp('Did you ___ (write) the report?','write','После did используется основная форма.'),
+  ord('Собери предложение',['We','deployed','the','service','on','Friday'],'We deployed the service on Friday.')]);
+Lv('en',6,'much / many / some / any','Количество и исчисляемость',50,2,
+ 'Выбор зависит от исчисляемости и типа предложения.',
+ ['many dependencies — много зависимостей','much time — много времени','some help — немного помощи'],
+ ['many — с исчисляемыми, much — с неисчисляемыми','some — в утверждениях, any — в вопросах и отрицаниях','how many / how much задают вопрос о количестве'],
+ [c('How ___ dependencies does the project have?',['much','many','any','some'],1,'dependencies исчисляемое — many.'),
+  c("There isn't ___ time left.",['many','much','some','a'],1,'time неисчисляемое — much.'),
+  inp('We need ___ help with the deploy. (немного)','some','Утвердительное предложение — some.'),
+  c('Are there ___ errors in the log?',['some','much','any','a'],2,'Вопрос — any.')]);
+Lv('en',7,'will и going to','Будущее: решение и план',55,2,
+ 'will — спонтанное решение или прогноз, going to — заранее намеченный план.',
+ ['I will help you — я помогу (решение сейчас)','We are going to release v2 — мы планируем релиз'],
+ ['will + основная форма глагола','going to используется для намерения и очевидного прогноза','после will не ставится to'],
+ [c('Look at those clouds — it ___ rain.',['will','is going to','goes to','is'],1,'Очевидный прогноз по признакам — going to.'),
+  inp('I ___ (help) you with the deploy tomorrow.',['will help',"'ll help"],'Спонтанное обещание: will help.'),
+  c('We ___ release v2 next month. (план)',['will','are going to','go','are'],1,'Заранее намеченный план — are going to.'),
+  ord('Собери предложение',['I','will','send','the','link','later'],'I will send the link later.')]);
+Lv('en',8,'Present Perfect','Результат к настоящему моменту',60,2,
+ 'Present Perfect связывает прошлое действие с текущим результатом.',
+ ['I have already done the task','She has written three tests','We have worked here since 2021'],
+ ['форма: have/has + третья форма глагола','since — точка отсчёта, for — длительность','маркеры: already, just, yet, ever, never'],
+ [c('I ___ already done the task.',['has','have','am','did'],1,'Подлежащее I — have.'),
+  inp('She has ___ (write) three tests.','written','Третья форма write — written.'),
+  c('___ you ever used Go?',['Did','Have','Has','Are'],1,'Опыт к настоящему моменту: Have you ever.'),
+  c('We have worked here ___ 2021.',['for','since','from','during'],1,'Точка отсчёта — since.')]);
+Lv('en',9,'Условные 0 и 1','If: факт и реальное будущее',60,2,
+ 'Zero conditional описывает всегда верный результат, first conditional — реальное будущее условие.',
+ ['If you heat ice, it melts','If the build passes, we will deploy'],
+ ['zero: if + Present Simple, Present Simple','first: if + Present Simple, will + глагол','после if будущее время не используется'],
+ [c('If you heat ice, it ___.',['will melt','melts','melted','is melting'],1,'Общеизвестный факт — zero conditional.'),
+  inp('If it rains, we ___ (stay) home.',['will stay',"'ll stay"],'First conditional: will stay.'),
+  c('If the build ___, we deploy.',['will pass','passes','passed','passing'],1,'После if — Present Simple, третье лицо: passes.'),
+  ord('Собери предложение',['If','the','test','fails','the','pipeline','stops'],'If the test fails the pipeline stops.')]);
+Lv('en',10,'Passive Voice','Пассивный залог в документации',65,3,
+ 'Пассив используется, когда важен объект действия, а не исполнитель.',
+ ['The bug was fixed yesterday','The file is compressed before upload'],
+ ['форма: be в нужном времени + третья форма глагола','исполнитель вводится через by','часто встречается в технической документации'],
+ [c('The bug ___ fixed yesterday.',['is','was','were','has'],1,'Единственное число в прошлом — was.'),
+  inp('The file is ___ (compress) before upload.','compressed','После is нужна третья форма: compressed.'),
+  c('Tests ___ run on every commit.',['is','are','was','be'],1,'Tests — множественное число: are.'),
+  inp('They wrote the docs. → The docs ___ by the team.',['were written'],'Множественное число в прошлом: were written.')]);
+Lv('en',11,'Модальные глаголы','Запрет, разрешение, возможность',65,3,
+ 'Модальные глаголы выражают отношение к действию и не меняются по лицам.',
+ ['You must not push to main','You can run it locally','You do not have to install Go'],
+ ['must not — запрет, do not have to — отсутствие необходимости','can — возможность, may — разрешение','после модального глагола идёт основная форма без to'],
+ [c('You ___ push to main without review. (запрет)',["mustn't","don't have to","can","may"],0,'Запрет выражает must not.'),
+  c('___ I open the pull request? (разрешение)',['Must','May','Should','Would'],1,'Вежливое разрешение — May.'),
+  inp('You ___ install Go locally. (не обязан)',["don't have to","needn't","do not have to"],'Отсутствие необходимости: do not have to.'),
+  c('He ___ speak three languages.',['can','must','should','may not'],0,'Способность — can.')]);
+Lv('en',12,'Техническая лексика','Фразовые глаголы и термины релиза',70,3,
+ 'Инженерный английский держится на устойчивых сочетаниях и фразовых глаголах.',
+ ['spin up a server — поднять сервер','fill out a form — заполнить форму','roll back a release — откатить релиз'],
+ ['run out of — исчерпать ресурс','set up — настроить, tear down — разобрать','термины: deploy, merge, fetch, rollback'],
+ [c('The server is down; we need to ___ it up.',['spin','take','make','put'],0,'spin up — запустить сервер.'),
+  inp('Please fill ___ this form.','out','fill out — заполнить форму.'),
+  c('We ran ___ of memory.',['out','off','away','over'],0,'run out of — исчерпать.'),
+  mt('Сопоставь термин и перевод',[['deploy','развернуть'],['merge','объединить'],['fetch','получить'],['rollback','откат']],'deploy — развернуть, merge — объединить, fetch — получить, rollback — откат.')]);
+
+Lv('js',1,'Переменные и типы','let, const, typeof',50,1,
+ 'JavaScript динамически типизирован. const запрещает переприсваивание, let разрешает.',
+ ['const PI = 3.14;','let count = 0;','typeof "42" // "string"'],
+ ['const — нельзя переприсвоить, let — можно','примитивы: string, number, boolean, undefined, null, symbol, bigint','typeof возвращает строку с именем типа'],
+ [c('Что вернёт typeof "42"?',['"number"','"string"','"text"','42'],1,'Кавычки делают значение строкой.'),
+  p('Что напечатает код?','const a = 5;\nlet b = a;\nb = 7;\nconsole.log(a, b);',['5 7','7 7','5 5','7 5'],0,'Примитивы копируются по значению.'),
+  fill('Объяви константу','___ PI = 3.14;','const','Неизменяемая привязка — const.'),
+  code('Реализуй solution(x), возвращающую тип значения строкой.','function solution(x) {\n  \n}',
+   [{args:['42'],expected:'string'},{args:[7],expected:'number'},{args:[true],expected:'boolean'},{args:[undefined],expected:'undefined'}],
+   'Оператор typeof возвращает строку.')]);
+Lv('js',2,'Операторы и приведение','Строгое и нестрогое сравнение',55,1,
+ 'Оператор + со строкой выполняет конкатенацию, остальные арифметические приводят к числу.',
+ ['1 + "1" // "11"','"5" - 2 // 3','0 == false // true, 0 === false // false'],
+ ['=== сравнивает без приведения типов','== приводит типы и часто даёт сюрпризы','+ со строкой склеивает, - и * приводят к числу'],
+ [c('Чему равно 1 + "1"?',['2','"11"','NaN','11'],1,'Строка превращает + в конкатенацию.'),
+  c('Чему равно "5" - 2?',['"52"','3','NaN','"3"'],1,'Минус приводит строку к числу.'),
+  p('Что напечатает код?','console.log(0 == false, 0 === false);',['true false','false false','true true','false true'],0,'== приводит типы, === нет.'),
+  code('Реализуй solution(a, b): строгое сравнение без приведения.','function solution(a, b) {\n  \n}',
+   [{args:[1,1],expected:true},{args:[1,'1'],expected:false},{args:[0,false],expected:false}],
+   'Используй оператор ===.')]);
+Lv('js',3,'Условия и truthy','Что считается истинным',55,1,
+ 'В условии значение приводится к boolean. Falsy-значений всего несколько.',
+ ['falsy: false, 0, "", null, undefined, NaN','строка "0" и пустой массив — truthy'],
+ ['пустая строка falsy, непустая — truthy','объекты и массивы всегда truthy','тернарный оператор: условие ? a : b'],
+ [c('Какое значение truthy?',['0','""','"0"','NaN'],2,'Непустая строка "0" истинна.'),
+  p('Что напечатает код?','console.log(Boolean(""), Boolean("0"));',['false true','true true','false false','true false'],0,'Пустая строка falsy, "0" truthy.'),
+  code('Реализуй solution(n): верни "even" для чётных и "odd" для нечётных.','function solution(n) {\n  \n}',
+   [{args:[4],expected:'even'},{args:[7],expected:'odd'},{args:[0],expected:'even'},{args:[-3],expected:'odd'}],
+   'Остаток от деления: n % 2 === 0.'),
+  fill('Заполни тернарный оператор','const label = n > 0 ___ "plus" : "minus";','?','Синтаксис: условие ? a : b.')]);
+Lv('js',4,'Функции и стрелки','Параметры, возврат, стрелочная форма',60,2,
+ 'Функция возвращает undefined без return. Стрелочные функции короче и не имеют своего this.',
+ ['function sum(a, b) { return a + b; }','const sum = (a, b) => a + b;','const double = x => x * 2;'],
+ ['неявный возврат работает без фигурных скобок','параметры по умолчанию: (x = 1) => x','один параметр можно писать без скобок'],
+ [code('Реализуй стрелочную функцию суммы двух чисел.','const solution = (a, b) => {\n  \n};',
+   [{args:[2,3],expected:5},{args:[-1,1],expected:0},{args:[0,0],expected:0}],'Верни a + b.'),
+  c('Что вернёт вызов f(3)?\nconst f = x => x * 2;',['3','6','undefined','"6"'],1,'Неявный возврат удваивает аргумент.'),
+  p('Что напечатает код?','const greet = (name = "guest") => "hi " + name;\nconsole.log(greet());',['hi undefined','hi guest','hi','ошибка'],1,'Сработает параметр по умолчанию.'),
+  ord('Собери стрелочную функцию',['const','square','=','x','=>','x * x',';'],'const square = x => x * x;')]);
+Lv('js',5,'Массивы: map и filter','Преобразование и отбор',65,2,
+ 'map возвращает новый массив той же длины, filter — подмножество по условию.',
+ ['[1,2,3].map(n => n * n) // [1,4,9]','[1,-2,3].filter(n => n > 0) // [1,3]'],
+ ['map не изменяет исходный массив','filter оставляет элементы с truthy-результатом','оба метода возвращают новый массив'],
+ [code('Реализуй solution(arr): удвой каждый элемент.','function solution(arr) {\n  \n}',
+   [{args:[[1,2,3]],expected:[2,4,6]},{args:[[]],expected:[]},{args:[[0,-2]],expected:[0,-4]}],'Используй arr.map.'),
+  code('Реализуй solution(arr): оставь только положительные числа.','function solution(arr) {\n  \n}',
+   [{args:[[-2,0,3,-1,5]],expected:[3,5]},{args:[[1,2]],expected:[1,2]},{args:[[-1,-2]],expected:[]}],'Используй arr.filter с условием n > 0.'),
+  c('Что верно про map?',['меняет исходный массив','возвращает массив той же длины','возвращает одно значение','удаляет элементы'],1,'map всегда сохраняет длину.'),
+  p('Что напечатает код?','console.log([1,2,3].map(n => n * n));',['[1,2,3]','[1,4,9]','[2,4,6]','9'],1,'Каждый элемент возводится в квадрат.')]);
+Lv('js',6,'reduce и объекты','Агрегация и работа с ключами',70,2,
+ 'reduce сворачивает массив в одно значение. Object.keys и Object.values дают доступ к структуре объекта.',
+ ['[1,2,3].reduce((a, b) => a + b, 0) // 6','Object.keys({a:1, b:2}) // ["a","b"]'],
+ ['второй аргумент reduce — начальное значение','без начального значения первый элемент становится аккумулятором','Object.entries возвращает пары ключ-значение'],
+ [code('Реализуй solution(arr): сумму всех чисел.','function solution(arr) {\n  \n}',
+   [{args:[[1,2,3,4]],expected:10},{args:[[]],expected:0},{args:[[-5,5]],expected:0}],'reduce с начальным значением 0.'),
+  c('Что вернёт Object.keys({a:1, b:2})?',['[1,2]','["a","b"]','{a,b}','2'],1,'keys возвращает массив имён свойств.'),
+  code('Реализуй solution(obj): количество собственных ключей.','function solution(obj) {\n  \n}',
+   [{args:[{a:1,b:2}],expected:2},{args:[{}],expected:0},{args:[{x:1,y:2,z:3}],expected:3}],'Object.keys(obj).length.'),
+  p('Что напечатает код?','console.log([1,2,3].reduce((a, b) => a + b, 10));',['6','16','10','[10,1,2,3]'],1,'Начальное значение 10 плюс сумма 6.')]);
+Lv('js',7,'Замыкания','Функция помнит окружение',75,3,
+ 'Замыкание — функция вместе с сохранённой областью видимости, где она создана.',
+ ['const add = n => x => x + n;','add(5)(3) // 8'],
+ ['внутренняя функция видит переменные внешней','переменные живут, пока жива ссылка на функцию','так реализуют счётчики и приватное состояние'],
+ [p('Что напечатает код?','function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst c = counter();\nc(); c();\nconsole.log(c());',['1','2','3','undefined'],2,'Состояние n сохраняется между вызовами.'),
+  c('Что такое замыкание?',['функция без параметров','функция плюс сохранённая область видимости','копия объекта','способ объявить класс'],1,'Замыкание хранит внешние переменные.'),
+  code('Реализуй solution(n): верни функцию, прибавляющую n к аргументу.','function solution(n) {\n  \n}',
+   [{args:[5],then:[3],expected:8},{args:[10],then:[-4],expected:6},{args:[0],then:[7],expected:7}],'Верни x => x + n.'),
+  fill('Заполни пропуск','function outer() {\n  let count = 0;\n  return () => ___count;\n}','++','Префиксный инкремент увеличивает и возвращает значение.')]);
+Lv('js',8,'Promise и async/await','Порядок выполнения и ожидание',80,3,
+ 'Промис представляет будущее значение. await приостанавливает async-функцию до его разрешения.',
+ ['await Promise.resolve(4)','console.log(1); Promise.resolve().then(() => console.log(2)); console.log(3); // 1 3 2'],
+ ['then-колбэки попадают в микрозадачи и выполняются после текущего кода','await работает только внутри async','async-функция всегда возвращает промис'],
+ [c('Что выполнится раньше?',['колбэк then','код после Promise.resolve','одновременно','зависит от браузера'],1,'Синхронный код выполняется до микрозадач.'),
+  p('Что напечатает код?','console.log(1);\nPromise.resolve().then(() => console.log(2));\nconsole.log(3);',['1 2 3','1 3 2','3 1 2','2 1 3'],1,'Микрозадача выполняется после синхронного кода.'),
+  code('Реализуй async solution(x): дождись Promise.resolve(x) и верни удвоенное значение.','async function solution(x) {\n  \n}',
+   [{args:[4],expected:8},{args:[0],expected:0},{args:[-3],expected:-6}],'const v = await Promise.resolve(x); return v * 2;'),
+  fill('Заполни ключевое слово','async function load() {\n  const data = ___ fetch("/api");\n}','await','Ожидание промиса — await.')]);
+Lv('js',9,'Ошибки: try / catch','Перехват и безопасный разбор',80,3,
+ 'try/catch перехватывает исключения, finally выполняется в любом случае.',
+ ['try { JSON.parse(text) } catch (e) { return null }','throw new Error("bad input")'],
+ ['catch получает объект ошибки с message','finally выполняется и при return','throw прерывает нормальный поток'],
+ [code('Реализуй solution(s): разбери JSON, при ошибке верни null.','function solution(s) {\n  \n}',
+   [{args:['{"a":1}'],expected:{a:1}},{args:['oops'],expected:null},{args:['[1,2]'],expected:[1,2]}],'Оберни JSON.parse в try/catch.'),
+  c('Когда выполняется finally?',['только при успехе','только при ошибке','всегда','только без return'],2,'finally выполняется в любом случае.'),
+  p('Что напечатает код?','try {\n  console.log("a");\n  throw new Error("x");\n} catch (e) {\n  console.log("b");\n} finally {\n  console.log("c");\n}',['a b c','a c','a b','b c'],0,'Порядок: try, catch, finally.'),
+  fill('Заполни создание ошибки','___ new Error("bad input");','throw','Исключение выбрасывается словом throw.')]);
+Lv('js',10,'Объекты, методы и this','Состояние внутри объекта',85,3,
+ 'Метод вызывается на объекте, поэтому this указывает на этот объект.',
+ ['const c = { value: 0, inc() { this.value++; return this.value; } };','стрелочная функция не имеет своего this'],
+ ['this определяется способом вызова','стрелки берут this из окружающего контекста','метод можно потерять при передаче без привязки'],
+ [code('Реализуй solution(n): объект { value: n, inc() } — inc увеличивает value и возвращает его.','function solution(n) {\n  \n}',
+   [{args:[3],calls:[['inc'],['inc']],prop:'value',expected:5},{args:[0],calls:[['inc']],prop:'value',expected:1}],'Верни объект с полем value и методом inc.'),
+  c('Чему равен this в стрелочной функции?',['объекту вызова','внешнему лексическому this','undefined всегда','глобальному объекту'],1,'Стрелка наследует this из окружения.'),
+  p('Что напечатает код?','const o = { n: 1, get() { return this.n; } };\nconst g = o.get;\nconsole.log(o.get());',['1','undefined','ошибка','null'],0,'Вызов через объект сохраняет this.'),
+  fill('Заполни ключевое слово','class Base {}\nclass Child ___ Base {}','extends','Наследование объявляется через extends.')]);
+Lv('js',11,'Деструктуризация и spread','Копии, слияние, остаток',85,3,
+ 'Spread разворачивает элементы, rest собирает их. Деструктуризация извлекает значения по форме.',
+ ['const copy = [...arr];','const merged = { ...a, ...b };','const [first, ...rest] = arr;'],
+ ['spread создаёт поверхностную копию','при слиянии объектов побеждает последний ключ','rest собирает остаток параметров или элементов'],
+ [code('Реализуй solution(arr): поверхностную копию массива.','function solution(arr) {\n  \n}',
+   [{args:[[1,2,3]],expected:[1,2,3]},{args:[[]],expected:[]}],'Используй [...arr].'),
+  p('Что напечатает код?','const { a = 1, b = 2 } = { a: 5 };\nconsole.log(a, b);',['5 2','5 undefined','1 2','undefined 2'],0,'Значение по умолчанию применяется только к отсутствующему ключу.'),
+  c('Что делает ...args в параметрах функции?',['разворачивает массив','собирает аргументы в массив','копирует объект','удаляет аргументы'],1,'В параметрах это rest-оператор.'),
+  code('Реализуй solution(a, b): слияние двух объектов, приоритет у b.','function solution(a, b) {\n  \n}',
+   [{args:[{a:1},{b:2}],expected:{a:1,b:2}},{args:[{a:1},{a:9}],expected:{a:9}},{args:[{},{x:1}],expected:{x:1}}],'Верни { ...a, ...b }.')]);
+Lv('js',12,'Алгоритмическая практика','Строки, массивы, счётчики',100,3,
+ 'Финальный уровень: три классические задачи на строки и массивы.',
+ ['"abc".split("").reverse().join("")','Math.max(...arr)'],
+ ['строку удобно превращать в массив символов','для пустого массива заранее продумай ответ','сложность одного прохода — O(n)'],
+ [code('Реализуй solution(s): перевёрнутую строку.','function solution(s) {\n  \n}',
+   [{args:['abc'],expected:'cba'},{args:[''],expected:''},{args:['a'],expected:'a'}],'split, reverse, join.'),
+  code('Реализуй solution(arr): максимальное число массива.','function solution(arr) {\n  \n}',
+   [{args:[[3,7,2]],expected:7},{args:[[-5,-1]],expected:-1},{args:[[4]],expected:4}],'Math.max(...arr) или reduce.'),
+  code('Реализуй solution(s): количество гласных a, e, i, o, u.','function solution(s) {\n  \n}',
+   [{args:['hello'],expected:2},{args:['sky'],expected:0},{args:['aeiou'],expected:5}],'Отфильтруй символы по набору гласных.'),
+  c('Какая сложность у одного прохода по массиву?',['O(1)','O(log n)','O(n)','O(n²)'],2,'Каждый элемент посещается один раз.')]);
+
+Lv('go',1,'Пакеты и fmt','Точка входа и вывод',50,1,
+ 'Программа Go состоит из пакетов. Исполняемый пакет называется main и содержит функцию main.',
+ ['package main','import "fmt"','func main() { fmt.Println("hi") }'],
+ ['package main + func main — точка входа','fmt.Println добавляет перевод строки','неиспользуемый импорт — ошибка компиляции'],
+ [fill('Заполни объявление пакета','___ main','package','Файл начинается с объявления пакета.'),
+  c('Чем Println отличается от Print?',['ничем','добавляет перевод строки','печатает в stderr','возвращает ошибку'],1,'Println добавляет новую строку.'),
+  inp('Какой пакет нужен для форматированного вывода?','fmt','Стандартный пакет вывода — fmt.'),
+  ord('Собери минимальную программу',['package main','import "fmt"','func main() {','fmt.Println("hi")','}'],'package main, import, func main, вызов, закрывающая скобка.')]);
+Lv('go',2,'Переменные и типы','var, :=, нулевые значения',55,1,
+ 'Go статически типизирован. Необъявленная инициализация даёт нулевое значение типа.',
+ ['var x int // 0','y := 5','const limit = 10'],
+ [':= — короткое объявление внутри функции','нулевые значения: 0, "", false, nil','деление целых чисел отбрасывает дробную часть'],
+ [c('Чему равен var x int без инициализации?',['nil','0','undefined','ошибка'],1,'Нулевое значение int — 0.'),
+  fill('Короткое объявление','x ___ 5',':=','Оператор := объявляет и инициализирует.'),
+  c('Что можно изменить у const?',['значение','тип','ничего','адрес'],2,'Константа неизменяема.'),
+  p('Что напечатает fmt.Println(3 / 2)?',['1.5','1','2','ошибка'],1,'Целочисленное деление отбрасывает остаток.')]);
+Lv('go',3,'Функции','Параметры и несколько результатов',55,1,
+ 'Тип указывается после имени. Функция может возвращать несколько значений.',
+ ['func add(a, b int) int { return a + b }','func div(a, b int) (int, error)'],
+ ['тип результата пишется после списка параметров','одинаковые типы параметров можно объединить','второй результат часто используется для ошибки'],
+ [fill('Заполни тип результата','func add(a int, b int) ___ { return a + b }','int','Функция возвращает int.'),
+  c('Сколько значений может вернуть функция Go?',['одно','два','сколько угодно','ни одного'],2,'Go поддерживает множественные результаты.'),
+  ord('Собери функцию с именованным результатом',['func','double(x int)','(y int)','{','y = x * 2','return','}'],'func double(x int) (y int) { y = x * 2; return }'),
+  inp('Ключевое слово возврата значения','return','Возврат выполняется словом return.')]);
+Lv('go',4,'if и for','Ветвление и единственный цикл',60,2,
+ 'В Go есть только цикл for, но он покрывает все формы: счётчик, условие, бесконечный.',
+ ['for i := 0; i < 3; i++ { }','for x < 10 { }','if v, ok := m["k"]; ok { }'],
+ ['скобки вокруг условия не нужны','for без условия — бесконечный цикл','if может содержать короткое объявление перед условием'],
+ [c('Сколько итераций сделает for i := 0; i < 3; i++?',['2','3','4','бесконечно'],1,'i принимает 0, 1, 2.'),
+  inp('Единственное ключевое слово цикла в Go','for','В Go нет while и do.'),
+  p('Что напечатает код?','s := 0\nfor i := 1; i <= 3; i++ {\n  s += i\n}\nfmt.Println(s)',['3','5','6','0'],2,'1 + 2 + 3 = 6.'),
+  c('Что верно для if в Go?',['нужны круглые скобки','можно объявить переменную перед условием','нет else','условие может быть числом'],1,'Поддерживается if v := f(); v > 0.')]);
+Lv('go',5,'Массивы и слайсы','len, cap, append',65,2,
+ 'Массив имеет фиксированную длину, слайс — динамическое окно над массивом.',
+ ['s := []int{1, 2, 3}','s = append(s, 4)','len(s), cap(s)'],
+ ['append может выделить новый массив','слайсы разделяют базовый массив','cap — вместимость до перевыделения'],
+ [c('Чему равен len([]int{1,2,3})?',['0','2','3','4'],2,'Три элемента.'),
+  inp('Функция добавления элемента в слайс','append','append расширяет слайс.'),
+  p('Что напечатает код?','a := []int{1, 2, 3}\nb := a[:2]\nb[0] = 9\nfmt.Println(a[0])',['1','9','0','ошибка'],1,'Слайсы разделяют базовый массив.'),
+  c('Что возвращает cap(s)?',['длину','вместимость','адрес','тип'],1,'cap — вместимость базового массива.')]);
+Lv('go',6,'Map','Ключи, значения, comma ok',65,2,
+ 'map хранит пары ключ-значение. Отсутствующий ключ даёт нулевое значение типа.',
+ ['m := make(map[string]int)','v, ok := m["key"]','for k, v := range m { }'],
+ ['map нужно создать через make или литерал','чтение отсутствующего ключа не паникует','порядок обхода map не гарантирован'],
+ [fill('Создай map','m := ___(map[string]int)','make','map создаётся функцией make.'),
+  c('Что вернёт чтение отсутствующего ключа?',['nil всегда','нулевое значение типа','панику','ошибку'],1,'Для int это 0.'),
+  p('Что напечатает код?','m := map[string]int{"a": 1}\nv, ok := m["b"]\nfmt.Println(v, ok)',['0 false','1 true','nil false','паника'],0,'Ключа нет: нулевое значение и false.'),
+  ord('Собери обход map',['for','k, v',':=','range','m','{','}'],'for k, v := range m { }')]);
+Lv('go',7,'Структуры и методы','type, receiver, указатель',70,2,
+ 'Структура группирует поля, метод привязывается к типу через получателя.',
+ ['type User struct { Name string }','func (u *User) Rename(n string) { u.Name = n }'],
+ ['значение-получатель копирует структуру','указатель-получатель позволяет менять поля','методы объявляются вне тела структуры'],
+ [fill('Объяви структуру','type User ___ { Name string }','struct','Ключевое слово struct.'),
+  c('Когда нужен получатель-указатель?',['когда метод только читает','когда метод меняет поля','всегда','никогда'],1,'Изменение полей требует указателя.'),
+  p('Что напечатает код?','type C struct{ n int }\nfunc (c *C) Inc() { c.n++ }\nc := C{}\nc.Inc()\nfmt.Println(c.n)',['0','1','ошибка','nil'],1,'Указатель-получатель изменяет исходную структуру.'),
+  inp('Что означает * в записи (u *User)?','указатель','Звёздочка объявляет указатель.')]);
+Lv('go',8,'Интерфейсы','Неявная реализация и any',75,3,
+ 'Тип реализует интерфейс автоматически, если имеет нужные методы.',
+ ['type Stringer interface { String() string }','var v any = 42','s, ok := v.(string)'],
+ ['явное объявление реализации не нужно','any — псевдоним interface{}','утверждение типа возвращает значение и признак успеха'],
+ [c('Как тип реализует интерфейс в Go?',['ключевым словом implements','неявно, набором методов','через наследование','регистрацией'],1,'Достаточно иметь нужные методы.'),
+  fill('Псевдоним пустого интерфейса','var v ___ = 42','any','any эквивалентен interface{}.'),
+  p('Что напечатает код?','type T struct{}\nfunc (T) String() string { return "T" }\nfmt.Println(T{})',['{}','T','адрес','ошибка'],1,'fmt использует интерфейс Stringer.'),
+  c('Что делает запись v, ok := x.(T)?',['приводит тип с признаком успеха','создаёт интерфейс','сравнивает значения','копирует структуру'],0,'Это безопасное утверждение типа.')]);
+Lv('go',9,'Ошибки','error, nil, обёртки',75,3,
+ 'Ошибка — обычное значение. Функция возвращает её вторым результатом, вызывающий проверяет.',
+ ['if err != nil { return err }','fmt.Errorf("read: %w", err)'],
+ ['error — встроенный интерфейс','%w оборачивает ошибку для errors.Is и errors.As','паника не заменяет обработку ошибок'],
+ [fill('Проверка ошибки','if err != ___ { return err }','nil','Отсутствие ошибки — nil.'),
+  c('Что делает %w в fmt.Errorf?',['печатает текст','оборачивает исходную ошибку','удаляет ошибку','форматирует число'],1,'%w сохраняет цепочку ошибок.'),
+  ord('Собери обработку ошибки',['f, err',':=','os.Open("a")','if err != nil {','return err','}'],'f, err := os.Open("a"); if err != nil { return err }'),
+  inp('Функция создания простой ошибки из пакета errors',['errors.new'],'errors.New создаёт ошибку из строки.')]);
+Lv('go',10,'Горутины и WaitGroup','Параллельный запуск и ожидание',85,3,
+ 'Ключевое слово go запускает функцию в горутине. WaitGroup дожидается завершения группы.',
+ ['go work()','wg.Add(1)','defer wg.Done()','wg.Wait()'],
+ ['main не ждёт горутины автоматически','Add вызывается до запуска горутины','Done обычно ставят через defer'],
+ [fill('Запусти горутину','___ work()','go','Ключевое слово go.'),
+  c('Правильный порядок WaitGroup?',['Wait, Add, Done','Add, Done, Wait','Done, Add, Wait','Add, Wait, Done'],1,'Add до запуска, Done в горутине, Wait в конце.'),
+  p('Что напечатает код?','func main() {\n  go fmt.Println("a")\n  fmt.Println("b")\n}',['a b','b','b a всегда','ничего'],1,'main завершается, не дожидаясь горутины.'),
+  ord('Собери ожидание группы',['wg.Add(1)','go func() {','defer wg.Done()','}()','wg.Wait()'],'Add, запуск, defer Done, Wait.')]);
+Lv('go',11,'Каналы','Отправка, получение, буфер',90,3,
+ 'Канал передаёт значения между горутинами и синхронизирует их.',
+ ['ch := make(chan int)','ch <- 1','v := <-ch','close(ch)'],
+ ['небуферизованный канал блокирует до готовности пары','буфер позволяет отправить без получателя до заполнения','закрытый канал отдаёт нулевое значение и false'],
+ [fill('Создай канал целых','ch := make(___ int)','chan','Тип канала — chan int.'),
+  c('Что делает небуферизованный канал при отправке?',['не блокирует','блокирует до получения','теряет значение','паникует'],1,'Нужен готовый получатель.'),
+  p('Что напечатает код?','ch := make(chan int, 1)\nch <- 7\nfmt.Println(<-ch)',['0','7','ничего','deadlock'],1,'Буфер на один элемент позволяет отправить без получателя.'),
+  inp('Оператор получения из канала','<-','Стрелка влево от канала: <-ch.')]);
+Lv('go',12,'select и context','Мультиплексирование и отмена',100,3,
+ 'select ждёт несколько каналов сразу, context передаёт отмену и дедлайн по дереву вызовов.',
+ ['select { case v := <-ch: ... default: ... }','ctx, cancel := context.WithCancel(context.Background())'],
+ ['select выбирает готовый case, при нескольких — случайный','default делает select неблокирующим','ctx.Done() возвращает канал закрытия'],
+ [c('Что делает select?',['выбирает готовый case','сортирует каналы','создаёт горутину','закрывает каналы'],0,'select мультиплексирует операции каналов.'),
+  fill('Контекст с отменой','ctx, cancel := context.___(context.Background())','withcancel','context.WithCancel.'),
+  p('Что напечатает код?','ch := make(chan int)\nselect {\ncase <-ch:\n  fmt.Println("got")\ndefault:\n  fmt.Println("none")\n}',['got','none','deadlock','ничего'],1,'default выполняется, когда каналы не готовы.'),
+  c('Что возвращает ctx.Done()?',['ошибку','канал','булево значение','функцию'],1,'Это канал, закрываемый при отмене.')]);
+
+const LEVEL_BY={};LEVELS.forEach(l=>LEVEL_BY[l.id]=l);
+const TYPE_LABEL={choice:'Тест',output:'Вывод',input:'Ввод',fill:'Пропуск',order:'Порядок',match:'Пары',code:'Код'};
+
+const KEY='panda-levels-v1';
+function seed(){
+  const s={xp:0,streak:{n:0,last:''},levels:{},mistakes:[],activity:{},sound:true,theme:'light',demo:true,lastTrack:'en',recent:[]};
+  const today=new Date();
+  const done=[['en-1',100,4],['en-2',75,3],['js-1',100,2]];
+  done.forEach(([id,score,daysAgo])=>{
+    const lv=LEVEL_BY[id];
+    const gained=Math.round(lv.xp*score/100*(score===100?1.2:1));
+    const d=new Date(today.getTime()-daysAgo*864e5);
+    s.levels[id]={score,xp:gained,at:d.getTime(),tries:1};
+    s.xp+=gained;
+    const k=dayKey(d);s.activity[k]=(s.activity[k]||0)+gained;
+    s.recent.push({id,score,at:d.getTime()});
+  });
+  s.recent.sort((a,b)=>b.at-a.at);
+  s.mistakes=[{id:'en-2',ex:3,at:Date.now()-3*864e5},{id:'en-2',ex:2,at:Date.now()-3*864e5}];
+  s.streak={n:3,last:dayKey(new Date(today.getTime()-2*864e5))};
+  [9,8,7,6,5,12,15,19,23,28,34,41,52,63,70,84,96,110,125,140,155,168].forEach(d=>{
+    const k=dayKey(new Date(today.getTime()-d*864e5));s.activity[k]=Math.round(rnd(20,150));});
+  return s;
+}
+let S=seed();
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S=Object.assign(seed(),p);S.streak=Object.assign({n:0,last:''},p.streak||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function levelState(id){
+  const lv=LEVEL_BY[id];const rec=S.levels[id];
+  if(rec&&rec.score>=60)return 'done';
+  const prev=LEVELS.filter(l=>l.track===lv.track&&l.n<lv.n);
+  const open=lv.n===1||prev.every(p=>S.levels[p.id]&&S.levels[p.id].score>=60);
+  return open?'open':'lock';
+}
+function trackProgress(t){const ls=LEVELS.filter(l=>l.track===t);const d=ls.filter(l=>S.levels[l.id]&&S.levels[l.id].score>=60).length;return{done:d,total:ls.length,pct:Math.round(d/ls.length*100)};}
+function nextLevel(){
+  const order=[S.lastTrack,...TRACKS.map(t=>t.id).filter(t=>t!==S.lastTrack)];
+  for(const t of order){const l=LEVELS.find(l=>l.track===t&&levelState(l.id)==='open');if(l)return l;}
+  return LEVELS.find(l=>levelState(l.id)!=='done')||LEVELS[0];
+}
+function accuracy(){const v=Object.values(S.levels);if(!v.length)return 0;return Math.round(v.reduce((a,b)=>a+b.score,0)/v.length);}
+function doneCount(){return Object.values(S.levels).filter(l=>l.score>=60).length;}
+
+const THEME_NAME={light:'Белая',gray:'Серая',dark:'Чёрная'};
+function syncTheme(){
+  document.documentElement.dataset.theme=S.theme||'light';
+  document.querySelectorAll('[data-act="theme"]').forEach(b=>{
+    const on=b.dataset.theme===S.theme;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+  });
+}
+function say(text){
+  if(!S.sound){toast('Произношение выключено. Включите звук в шапке.');return;}
+  if(!('speechSynthesis' in window)){toast('Синтез речи недоступен в этом браузере.');return;}
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='en-US';u.rate=.92;
+    const v=window.speechSynthesis.getVoices().find(v=>/en[-_]/i.test(v.lang));
+    if(v)u.voice=v;
+    window.speechSynthesis.speak(u);
+  }catch(e){toast('Не удалось воспроизнести произношение.');}
+}
+function syncSound(){
+  const b=$('soundBtn');
+  b.classList.toggle('off',!S.sound);
+  b.setAttribute('aria-pressed',String(S.sound));
+  b.title='Произношение: '+(S.sound?'включено':'выключено');
+  $('soundIcon').innerHTML='<use href="#i-'+(S.sound?'sound':'mute')+'"/>';
+}
+
+function toast(text,actionLabel,action){
+  const box=$('toasts');
+  while(box.children.length>=3)box.firstChild.remove();
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML='<span>'+esc(text)+'</span>';
+  if(actionLabel){const b=document.createElement('button');b.textContent=actionLabel;b.onclick=()=>{action&&action();close();};t.appendChild(b);}
+  box.appendChild(t);
+  const timer=setTimeout(close,actionLabel?9000:3400);
+  function close(){clearTimeout(timer);t.classList.add('out');setTimeout(()=>t.remove(),300);}
+}
+let modalAction=null;
+function confirmModal(title,text,okLabel,fn){
+  modalAction=fn;
+  $('modalBox').innerHTML='<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><div class="modal-btns"><button class="btn ghost sm" data-act="modal-close">Отмена</button><button class="btn solid sm" data-act="modal-ok">'+esc(okLabel)+'</button></div>';
+  $('modal').classList.add('open');
+}
+function closeModal(){$('modal').classList.remove('open');modalAction=null;}
+
+const RUNNER_SRC=[
+"self.onmessage=function(e){",
+"var d=e.data,logs=[];",
+"function fmt(v){if(typeof v==='string')return v;try{return JSON.stringify(v);}catch(x){return String(v);}}",
+"function st(v){if(v&&typeof v==='object'){if(Array.isArray(v))return v.map(st);var o={};Object.keys(v).sort().forEach(function(k){o[k]=st(v[k]);});return o;}return v;}",
+"function eq(a,b){try{return JSON.stringify(st(a))===JSON.stringify(st(b));}catch(x){return false;}}",
+"var cons={log:function(){logs.push(Array.prototype.map.call(arguments,fmt).join(' '));}};",
+"try{",
+"var f=new Function('console',d.code+'\\n;return typeof solution!==\"undefined\"?solution:null;');",
+"var sol=f(cons);",
+"if(typeof sol!=='function'){self.postMessage({ok:false,error:'Функция solution не найдена. Не переименовывайте её.',logs:logs,results:[]});return;}",
+"Promise.all(d.tests.map(function(t){try{var r=sol.apply(null,t.args||[]);return Promise.resolve(r).then(function(v){",
+"if(t.then)v=v.apply(null,t.then);",
+"(t.calls||[]).forEach(function(cc){v=v[cc[0]].apply(v,cc.slice(1));});",
+"if(t.prop)v=v[t.prop];",
+"return{pass:eq(v,t.expected),got:fmt(v),expected:fmt(t.expected)};",
+"}).catch(function(err){return{pass:false,got:String(err),expected:fmt(t.expected)};});}",
+"catch(err){return Promise.resolve({pass:false,got:String(err),expected:fmt(t.expected)});}}))",
+".then(function(res){self.postMessage({ok:true,results:res,logs:logs});});",
+"}catch(err){self.postMessage({ok:false,error:String(err),logs:logs,results:[]});}",
+"};"].join("\n");
+let runnerURL=null;
+function runInline(d){
+  const logs=[];
+  const fmt=v=>typeof v==='string'?v:JSON.stringify(v);
+  const st=v=>{if(v&&typeof v==='object'){if(Array.isArray(v))return v.map(st);const o={};Object.keys(v).sort().forEach(k=>o[k]=st(v[k]));return o;}return v;};
+  const eq=(a,b)=>{try{return JSON.stringify(st(a))===JSON.stringify(st(b));}catch(e){return false;}};
+  try{
+    const f=new Function('console',d.code+'\n;return typeof solution!=="undefined"?solution:null;');
+    const sol=f({log:(...a)=>logs.push(a.map(fmt).join(' '))});
+    if(typeof sol!=='function')return{ok:false,error:'Функция solution не найдена.',logs,results:[]};
+    const results=d.tests.map(t=>{try{let v=sol(...(t.args||[]));if(t.then)v=v(...t.then);(t.calls||[]).forEach(cc=>v=v[cc[0]](...cc.slice(1)));if(t.prop)v=v[t.prop];
+      return{pass:eq(v,t.expected),got:fmt(v),expected:fmt(t.expected)};}catch(err){return{pass:false,got:String(err),expected:fmt(t.expected)};}});
+    return{ok:true,results,logs};
+  }catch(err){return{ok:false,error:String(err),logs,results:[]};}
+}
+function runCode(src,tests){
+  return new Promise(res=>{
+    let w;
+    try{
+      if(!runnerURL)runnerURL=URL.createObjectURL(new Blob([RUNNER_SRC],{type:'text/javascript'}));
+      w=new Worker(runnerURL);
+    }catch(e){res(runInline({code:src,tests}));return;}
+    const to=setTimeout(()=>{try{w.terminate();}catch(e){}res({ok:false,error:'Превышено время выполнения (1.5 с). Проверьте циклы.',results:[],logs:[]});},1500);
+    w.onmessage=ev=>{clearTimeout(to);w.terminate();res(ev.data);};
+    w.onerror=()=>{clearTimeout(to);w.terminate();res(runInline({code:src,tests}));};
+    w.postMessage({code:src,tests});
+  });
+}
+
+let L=null;
+function startLesson(id){
+  const lv=LEVEL_BY[id];if(!lv)return;
+  if(levelState(id)==='lock'){toast('Уровень закрыт: пройдите предыдущий.');return;}
+  S.lastTrack=lv.track;save();
+  L={mode:'level',id,step:0,results:[],draft:'',sel:null,tokens:[],pairs:{},mLeft:null,code:'',checked:null,hint:false,run:null,busy:false,start:Date.now()};
+  location.hash='#/lesson/'+id;
+}
+function startPractice(){
+  const pool=[];
+  S.mistakes.forEach(m=>{const lv=LEVEL_BY[m.id];if(lv&&lv.exs[m.ex])pool.push({id:m.id,ex:m.ex,weight:3});});
+  LEVELS.filter(l=>levelState(l.id)!=='lock').forEach(l=>l.exs.forEach((e,i)=>pool.push({id:l.id,ex:i,weight:1})));
+  if(!pool.length){toast('Нет доступных заданий.');return;}
+  const items=[];const used={};
+  const weighted=[];pool.forEach(p=>{for(let i=0;i<p.weight;i++)weighted.push(p);});
+  let guard=0;
+  while(items.length<8&&guard++<400){const cand=pick(weighted);const k=cand.id+':'+cand.ex;if(used[k])continue;used[k]=1;items.push(cand);}
+  L={mode:'practice',items,step:0,results:[],draft:'',sel:null,tokens:[],pairs:{},mLeft:null,code:'',checked:null,hint:false,run:null,busy:false,start:Date.now()};
+  location.hash='#/practice/run';
+}
+function currentItem(){
+  if(L.mode==='level'){const lv=LEVEL_BY[L.id];return{lv,ex:lv.exs[L.step-1],idx:L.step-1,total:lv.exs.length};}
+  const it=L.items[L.step-1];const lv=LEVEL_BY[it.id];
+  return{lv,ex:lv.exs[it.ex],idx:it.ex,total:L.items.length};
+}
+function resetExerciseState(){
+  const cur=currentItem();
+  L.draft='';L.sel=null;L.tokens=[];L.pairs={};L.mLeft=null;L.checked=null;L.hint=false;L.run=null;
+  L.code=cur.ex&&cur.ex.t==='code'?cur.ex.starter:'';
+}
+function checkAnswer(){
+  if(L.busy||L.checked)return;
+  const {ex}=currentItem();
+  let ok=false,detail='';
+  if(ex.t==='choice'||ex.t==='output'){
+    if(L.sel===null){toast('Выберите вариант ответа.');return;}
+    ok=L.sel===ex.a;
+    if(!ok)detail=ex.o[ex.a];
+  }else if(ex.t==='input'||ex.t==='fill'){
+    if(!norm(L.draft)){toast('Введите ответ.');return;}
+    ok=ex.acc.some(a=>norm(a)===norm(L.draft));
+    if(!ok)detail=ex.acc[0];
+  }else if(ex.t==='order'){
+    if(L.tokens.length!==ex.toks.length){toast('Используйте все слова.');return;}
+    ok=L.tokens.map(i=>ex.toks[i]).join(' ')===ex.toks.join(' ');
+    if(!ok)detail=ex.toks.join(' ');
+  }else if(ex.t==='match'){
+    if(Object.keys(L.pairs).length!==ex.pairs.length){toast('Сопоставьте все пары.');return;}
+    ok=ex.pairs.every((pr,i)=>L.pairs[i]===pr[1]);
+    if(!ok)detail=ex.pairs.map(pr=>pr[0]+' — '+pr[1]).join('; ');
+  }else if(ex.t==='code'){
+    L.busy=true;renderEx();renderFoot();
+    runCode(L.code,ex.tests).then(res=>{
+      L.busy=false;L.run=res;
+      const passed=res.ok&&res.results.length&&res.results.every(r=>r.pass);
+      finishCheck(passed,passed?'':(res.error||'Не все тесты пройдены'));
+    });
+    return;
+  }
+  finishCheck(ok,detail);
+}
+function finishCheck(ok,detail){
+  const cur=currentItem();
+  L.checked={ok,detail};
+  if(!L.results[L.step-1])L.results[L.step-1]={ok,ex:cur.ex,id:cur.lv.id,idx:cur.idx};
+  else if(ok)L.results[L.step-1].ok=true;
+  if(!ok&&cur.lv&&L.mode==='level'){
+    if(!S.mistakes.some(m=>m.id===cur.lv.id&&m.ex===cur.idx)){S.mistakes.push({id:cur.lv.id,ex:cur.idx,at:Date.now()});save();}
+  }
+  renderEx();renderFoot();renderDots();
+  const fb=$('fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function nextStep(){
+  const total=L.mode==='level'?LEVEL_BY[L.id].exs.length:L.items.length;
+  if(L.step>=total){finishLesson();return;}
+  L.step++;resetExerciseState();renderLesson();
+}
+function finishLesson(){
+  const total=L.results.length;
+  const correct=L.results.filter(r=>r&&r.ok).length;
+  const score=Math.round(correct/Math.max(1,total)*100);
+  const secs=Math.round((Date.now()-L.start)/1000);
+  let gained=0;
+  if(L.mode==='level'){
+    const lv=LEVEL_BY[L.id];
+    gained=Math.max(10,Math.round(lv.xp*score/100*(score===100?1.2:1)));
+    const prev=S.levels[lv.id];
+    if(!prev||score>prev.score){S.levels[lv.id]={score,xp:Math.max(gained,prev?prev.xp:0),at:Date.now(),tries:(prev?prev.tries:0)+1};}
+    else{prev.tries++;prev.at=Date.now();}
+    S.recent.unshift({id:lv.id,score,at:Date.now()});S.recent=S.recent.slice(0,8);
+    if(score>=60)S.mistakes=S.mistakes.filter(m=>!(m.id===lv.id&&L.results[m.ex]&&L.results[m.ex].ok));
+  }else{
+    gained=correct*15;
+    L.results.forEach(r=>{if(r&&r.ok)S.mistakes=S.mistakes.filter(m=>!(m.id===r.id&&m.ex===r.idx));});
+  }
+  S.xp+=gained;S.demo=false;
+  const k=dayKey(new Date());S.activity[k]=(S.activity[k]||0)+gained;
+  const today=dayKey(new Date()),yest=dayKey(new Date(Date.now()-864e5));
+  if(S.streak.last!==today){S.streak.n=(S.streak.last===yest?S.streak.n+1:1);S.streak.last=today;}
+  save();syncHeader(true);
+  L.done={score,gained,secs,correct,total};
+  location.hash=L.mode==='level'?'#/result/'+L.id:'#/result/practice';
+}
+
+const app=$('app');
+function ringSvg(pct,size){
+  const r=(size||56)/2-5,c=2*Math.PI*r,off=c*(1-pct/100);
+  return '<svg class="ring" viewBox="0 0 '+size+' '+size+'" style="width:'+size+'px;height:'+size+'px"><circle class="bg" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'"/><circle class="fg" cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 '+size/2+' '+size/2+')"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle">'+pct+'</text></svg>';
+}
+function viewOverview(){
+  const nx=nextLevel();const tr=TRACK_BY[nx.track];
+  const goalDone=Math.min(3,S.recent.filter(r=>dayKey(r.at)===dayKey(new Date())).length);
+  return '<div class="view"><div class="wrap hero"><div class="hero-grid">'+
+   '<div><span class="kicker">36 уровней · 3 направления</span>'+
+   '<h1>Уровни,<br><em>а не лекции.</em></h1>'+
+   '<p class="lead">Короткая теория, четыре задания, мгновенная проверка. JavaScript запускается прямо в браузере, английский и Go проверяются по эталонам. Следующий уровень открывается после 60%.</p>'+
+   '<div class="hero-cta"><button class="btn solid" data-act="continue">'+icon('play')+'Продолжить обучение</button><a class="btn ghost" href="#/levels/'+S.lastTrack+'">'+icon('grid')+'Карта уровней</a></div>'+
+   '<div class="hero-facts"><div class="fact"><b class="num">'+doneCount()+'/36</b><span>уровней пройдено</span></div>'+
+   '<div class="fact"><b class="num">'+accuracy()+'%</b><span>средняя точность</span></div>'+
+   '<div class="fact"><b class="num">'+S.streak.n+'</b><span>дней подряд</span></div></div></div>'+
+   '<div class="panda-stage">'+
+     '<svg class="big" viewBox="0 0 64 64" aria-label="Логотип панда"><circle class="pd" cx="14" cy="16" r="9.5"/><circle class="pd" cx="50" cy="16" r="9.5"/><ellipse class="pl ps" cx="32" cy="35" rx="24" ry="22" stroke-width="2.6"/><ellipse class="pd" cx="21" cy="31" rx="8" ry="9.6" transform="rotate(-16 21 31)"/><ellipse class="pd" cx="43" cy="31" rx="8" ry="9.6" transform="rotate(16 43 31)"/><g class="eyes"><circle class="pl" cx="22.5" cy="30.5" r="3"/><circle class="pl" cx="41.5" cy="30.5" r="3"/><circle class="pd" cx="23" cy="31" r="1.4"/><circle class="pd" cx="41" cy="31" r="1.4"/></g><ellipse class="pd" cx="32" cy="43" rx="4.6" ry="3.2"/><path class="ps" d="M32 46v2.6M32 48.6q-3.6 3-6.4.4M32 48.6q3.6 3 6.4.4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'+
+     '<span class="stage-tag t1">level '+nx.n+' / 12</span><span class="stage-tag t2">'+tr.code.toLowerCase()+' · '+nx.xp+' XP</span><span class="stage-tag t3">accuracy '+accuracy()+'%</span>'+
+   '</div></div></div>'+
+   '<div class="wrap"><div class="continue reveal"><div class="cnum num">'+nx.n+'</div>'+
+   '<div><div class="ck">Следующий уровень · '+esc(tr.name)+'</div><h3>'+esc(nx.title)+'</h3><p>'+esc(nx.sum)+'</p></div>'+
+   '<button class="btn" data-act="start" data-id="'+nx.id+'">Начать'+icon('arrow')+'</button></div></div>'+
+   '<div class="wrap sec"><span class="kicker">Направления</span><div class="tracks" style="margin-top:18px">'+
+   TRACKS.map((t,i)=>{const pr=trackProgress(t.id);
+     return '<button class="card track-card reveal" style="--d:'+(i*.07)+'s" data-act="track" data-track="'+t.id+'"><div class="tc-top"><span class="tc-code">'+t.code+'</span>'+ringSvg(pr.pct,56)+'</div>'+
+     '<div><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p></div><div class="bar"><i style="width:'+pr.pct+'%"></i></div>'+
+     '<div class="tc-meta"><span>'+pr.done+' из '+pr.total+' уровней</span><span>4 модуля</span></div></button>';}).join('')+
+   '</div></div>'+
+   '<div class="wrap sec" style="padding-top:0"><div class="cols2">'+
+   '<div class="card steps reveal"><div class="panel-h"><h3>Как устроен уровень</h3><span class="tag">'+goalDone+'/3 сегодня</span></div>'+
+   '<div class="step"><b class="n">1</b><div><h4>Теория на один экран</h4><p>Три правила и примеры. Панель остаётся рядом во время заданий.</p></div></div>'+
+   '<div class="step"><b class="n">2</b><div><h4>Четыре задания</h4><p>Тест, ввод, порядок слов, сопоставление или код с автотестами.</p></div></div>'+
+   '<div class="step"><b class="n">3</b><div><h4>Проверка и разбор</h4><p>Ответ сверяется мгновенно, ошибка уходит в тренировку.</p></div></div>'+
+   '<div class="step"><b class="n">4</b><div><h4>Опыт и доступ</h4><p>60% открывает следующий уровень, 100% даёт бонус XP.</p></div></div></div>'+
+   '<div class="card panel reveal" style="--d:.08s"><div class="panel-h"><h3>Последняя активность</h3><a class="mini" href="#/progress">Весь прогресс</a></div>'+
+   (S.recent.length?S.recent.slice(0,5).map(r=>{const lv=LEVEL_BY[r.id];return '<div class="act-row"><span class="an">'+lv.n+'</span><span class="at">'+esc(lv.title)+'</span><span class="tag">'+TRACK_BY[lv.track].code+'</span><span class="av num">'+r.score+'%</span></div>';}).join('')
+    :'<div class="empty">Пока нет пройденных уровней. Начните с первого уровня любого направления.</div>')+
+   '<div style="margin-top:16px;display:flex;gap:10px"><button class="btn sm ghost wide" data-act="practice">'+icon('target')+'Быстрая тренировка</button></div></div>'+
+   '</div></div></div>';
+}
+
+let filterStatus='all',sortBy='order',searchQ='';
+function viewLevels(track){
+  const t=TRACK_BY[track]||TRACKS[0];
+  const pr=trackProgress(t.id);
+  return '<div class="view"><div class="wrap page-head"><span class="kicker">Карта уровней</span>'+
+   '<h1>'+esc(t.name)+'</h1><p>'+esc(t.desc)+' Пройдено '+pr.done+' из '+pr.total+'. Уровень открывается после 60% на предыдущем.</p></div>'+
+   '<div class="wrap"><div class="tabs">'+TRACKS.map(x=>{const p=trackProgress(x.id);
+     return '<button class="tab'+(x.id===t.id?' on':'')+'" data-act="track" data-track="'+x.id+'">'+x.code+' '+esc(x.name)+'<span class="cnt">'+p.done+'/'+p.total+'</span></button>';}).join('')+'</div>'+
+   '<div class="toolbar"><label class="search">'+icon('search','sm')+'<input id="q" data-field="search" value="'+esc(searchQ)+'" placeholder="Поиск: название, тема, модуль" aria-label="Поиск уровней"></label>'+
+   '<div class="chips">'+[['all','Все'],['open','Доступные'],['done','Пройденные'],['lock','Закрытые']].map(([k,l])=>'<button class="chip'+(filterStatus===k?' on':'')+'" data-act="filter" data-status="'+k+'">'+l+'</button>').join('')+'</div>'+
+   '<select class="sel" data-field="sort" aria-label="Сортировка">'+[['order','По порядку'],['xp','По опыту'],['diff','По сложности'],['status','Сначала доступные']].map(([k,l])=>'<option value="'+k+'"'+(sortBy===k?' selected':'')+'>'+l+'</option>').join('')+'</select>'+
+   '</div><div id="modList">'+renderModules(t)+'</div></div></div>';
+}
+function renderModules(t){
+  let html='';let shown=0;
+  t.modules.forEach((mname,mi)=>{
+    let ls=LEVELS.filter(l=>l.track===t.id&&l.mod===mi);
+    const q=norm(searchQ);
+    if(q)ls=ls.filter(l=>norm(l.title+' '+l.sum+' '+mname).includes(q));
+    if(filterStatus!=='all')ls=ls.filter(l=>levelState(l.id)===filterStatus);
+    if(sortBy==='xp')ls=ls.slice().sort((a,b)=>b.xp-a.xp);
+    if(sortBy==='diff')ls=ls.slice().sort((a,b)=>b.diff-a.diff||a.n-b.n);
+    if(sortBy==='status'){const rank={open:0,done:1,lock:2};ls=ls.slice().sort((a,b)=>rank[levelState(a.id)]-rank[levelState(b.id)]||a.n-b.n);}
+    if(!ls.length)return;
+    shown+=ls.length;
+    const all=LEVELS.filter(l=>l.track===t.id&&l.mod===mi);
+    const dn=all.filter(l=>S.levels[l.id]&&S.levels[l.id].score>=60).length;
+    html+='<section class="module"><div class="mod-head"><span class="mi">M'+(mi+1)+'</span><h3>'+esc(mname)+'</h3><div class="bar"><i style="width:'+(dn/all.length*100)+'%"></i></div><span class="mp num">'+dn+'/'+all.length+'</span></div><div class="path">'+
+      ls.map(l=>{
+        const st=levelState(l.id);const rec=S.levels[l.id];
+        const types=[...new Set(l.exs.map(e=>TYPE_LABEL[e.t]))];
+        return '<div class="lvl '+st+'"><div class="node">'+(st==='done'?'<svg class="ic sm"><use href="#i-check"/></svg>':l.n)+'</div>'+
+        '<div class="lvl-card"><div><div class="lvl-title"><h4>'+esc(l.title)+'</h4>'+(st==='lock'?'<span class="tag line">'+icon('lock','sm')+' закрыт</span>':st==='done'?'<span class="tag dark">пройден</span>':'<span class="tag">доступен</span>')+'</div>'+
+        '<div class="lvl-sum">'+esc(l.sum)+'</div><div class="lvl-tags">'+types.map(x=>'<span class="tag">'+x+'</span>').join('')+'<span class="tag">'+l.exs.length+' задания</span></div></div>'+
+        '<div class="lvl-right"><div class="lvl-score"><b class="num">'+(rec?rec.score+'%':l.xp)+'</b><span>'+(rec?'результат':'опыт')+'</span></div>'+
+        (st==='lock'?'<button class="btn ghost sm" disabled>'+icon('lock','sm')+'Закрыт</button>'
+          :'<button class="btn '+(st==='done'?'ghost':'solid')+' sm" data-act="start" data-id="'+l.id+'">'+(st==='done'?'Повторить':'Начать')+icon('arrow','sm')+'</button>')+
+        '</div></div></div>';
+      }).join('')+'</div></section>';
+  });
+  if(!shown)html='<div class="empty">Ничего не найдено. Измените запрос или фильтр.</div>';
+  return html;
+}
+function refreshModules(){
+  const t=TRACK_BY[(location.hash.split('/')[2]||'en')]||TRACKS[0];
+  const box=$('modList');if(box)box.innerHTML=renderModules(t);
+}
+
+function theoryHtml(lv){
+  const isEn=lv.track==='en';
+  return '<div class="card theory" id="theory"><h3>Теория</h3><p class="intro">'+esc(lv.intro)+'</p>'+
+   (lv.examples.length?'<div class="ex-block">'+lv.examples.map(ex=>{
+     const enPart=ex.split(' — ')[0].split(' // ')[0];
+     return '<div class="ex-line"><span class="'+(isEn?'':'mono')+'" style="'+(isEn?'':'font-size:12px')+'">'+esc(ex)+'</span>'+
+      (isEn?'<button class="mini" data-act="say" data-text="'+esc(enPart)+'"'+(S.sound?'':' disabled')+' title="Произнести">'+icon('sound','sm')+'</button>':'')+'</div>';
+   }).join('')+'</div>':'')+
+   '<ul class="rules">'+lv.rules.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul>'+
+   (lv.track==='go'?'<div class="hintbox" style="margin-top:14px">Задания Go проверяются по эталонным ответам: важна точная форма записи.</div>':'')+
+   (lv.track==='js'?'<div class="hintbox" style="margin-top:14px">Код выполняется в изолированном воркере с лимитом 1.5 секунды.</div>':'')+
+   '</div>';
+}
+function viewLesson(){
+  if(!L)return viewOverview();
+  const cur=L.step>0?currentItem():null;
+  const lv=cur?cur.lv:LEVEL_BY[L.id]||LEVEL_BY[L.items[0].id];
+  const total=L.mode==='level'?LEVEL_BY[L.id].exs.length:L.items.length;
+  const title=L.mode==='level'?lv.title:'Тренировка';
+  const kk=L.mode==='level'?TRACK_BY[lv.track].name+' · уровень '+lv.n+' из 12':'Смешанные задания · '+total+' вопросов';
+  return '<div class="view"><div class="wrap"><div class="lesson-head">'+
+   '<button class="icon-btn" data-act="exit" title="Выйти">'+icon('back')+'</button>'+
+   '<div class="lh-t"><div class="lh-k">'+esc(kk)+'</div><h2>'+esc(title)+'</h2></div>'+
+   '<div class="dots" id="dots"></div>'+
+   '<button class="btn ghost sm" data-act="toggle-theory" id="theoryBtn">Теория</button></div>'+
+   '<div class="lesson-grid" id="lessonGrid">'+theoryHtml(lv)+
+   '<div class="card ex-card" id="exCard">'+(L.step===0?renderIntro(lv):renderExHtml())+'</div>'+
+   '</div></div></div>';
+}
+function renderIntro(lv){
+  return '<div class="ex-k"><span class="kt">Перед стартом</span><span class="tag">'+lv.exs.length+' задания · '+lv.xp+' XP</span></div>'+
+   '<div class="ex-q">'+esc(lv.title)+'</div>'+
+   '<p class="muted" style="margin-bottom:18px">Слева — теория и примеры. Прочитайте правила и переходите к заданиям. Ответ проверяется сразу, ошибку можно разобрать и повторить.</p>'+
+   '<div class="lvl-tags" style="margin-bottom:20px">'+[...new Set(lv.exs.map(e=>TYPE_LABEL[e.t]))].map(x=>'<span class="tag">'+x+'</span>').join('')+'</div>'+
+   '<div class="lesson-foot"><button class="btn solid" data-act="begin">К заданиям'+icon('arrow')+'</button><span class="kbd">Подсказка: <b>Enter</b> — проверить и продолжить</span></div>';
+}
+function renderExHtml(){
+  const {ex,lv}=currentItem();
+  const num=L.step,total=L.mode==='level'?LEVEL_BY[L.id].exs.length:L.items.length;
+  let body='';
+  if(ex.t==='choice'||ex.t==='output'){
+    body=(ex.t==='output'?'<div class="codeblock" style="margin-bottom:16px">'+esc(ex.code)+'</div>':'')+
+     '<div class="opts">'+ex.o.map((o,i)=>{
+       let cls='opt'+(ex.t==='output'?' mono':'');
+       if(L.sel===i)cls+=' sel';
+       if(L.checked){if(i===ex.a)cls+=' good';else if(L.sel===i)cls+=' bad';}
+       return '<button class="'+cls+'" data-act="opt" data-i="'+i+'"'+(L.checked?' disabled':'')+'><span class="ok">'+(i+1)+'</span><span>'+esc(o)+'</span></button>';
+     }).join('')+'</div>';
+  }else if(ex.t==='input'){
+    body='<input class="field" data-field="answer" value="'+esc(L.draft)+'" placeholder="'+esc(ex.ph)+'"'+(L.checked?' disabled':'')+' autocomplete="off" spellcheck="false">';
+  }else if(ex.t==='fill'){
+    const parts=ex.code.split('___');
+    body='<div class="codeblock">'+esc(parts[0])+'<input class="blank" data-field="answer" value="'+esc(L.draft)+'" size="'+Math.max(8,(L.draft||'').length+2)+'"'+(L.checked?' disabled':'')+' autocomplete="off" spellcheck="false" aria-label="Пропуск в коде">'+esc(parts.slice(1).join('___'))+'</div>';
+  }else if(ex.t==='order'){
+    const order=shuffle(ex.toks.map((_,i)=>i),ex.toks.length*7+num);
+    body='<div class="answer-row" id="answerRow">'+(L.tokens.length?L.tokens.map((ti,pos)=>'<button class="token" data-act="untoken" data-pos="'+pos+'">'+esc(ex.toks[ti])+'</button>').join(''):'<span class="ph">Нажимайте слова ниже, чтобы собрать ответ</span>')+'</div>'+
+     '<div class="tokens" style="margin-top:12px">'+order.map(i=>'<button class="token'+(L.tokens.includes(i)?' used':'')+'" data-act="token" data-i="'+i+'"'+(L.checked?' disabled':'')+'>'+esc(ex.toks[i])+'</button>').join('')+'</div>';
+  }else if(ex.t==='match'){
+    const rights=shuffle(ex.pairs.map(p=>p[1]),ex.pairs.length*13+num);
+    const pairIndex={};Object.keys(L.pairs).forEach(k=>{pairIndex[L.pairs[k]]=+k+1;});
+    const leftIndex={};Object.keys(L.pairs).forEach(k=>{leftIndex[k]=+k+1;});
+    body='<div class="match"><div class="mcol">'+ex.pairs.map((p,i)=>
+      '<button class="mitem'+(L.mLeft===i?' sel':'')+(L.pairs[i]?' paired':'')+'" data-act="ml" data-i="'+i+'"'+(L.checked?' disabled':'')+'><span class="mn">'+(leftIndex[i]||'·')+'</span><span>'+esc(p[0])+'</span></button>').join('')+
+      '</div><div class="mcol">'+rights.map(r=>
+      '<button class="mitem'+(pairIndex[r]?' paired':'')+'" data-act="mr" data-v="'+esc(r)+'"'+(L.checked?' disabled':'')+'><span class="mn">'+(pairIndex[r]||'·')+'</span><span>'+esc(r)+'</span></button>').join('')+'</div></div>';
+  }else if(ex.t==='code'){
+    const res=L.run;
+    body='<div class="editor"><div class="ed-bar"><span class="fn">solution.js</span><button class="mini" data-act="reset-code"'+(L.checked?' disabled':'')+'>Сбросить код</button></div>'+
+     '<textarea class="code" data-field="code" spellcheck="false"'+(L.checked||L.busy?' disabled':'')+'>'+esc(L.code)+'</textarea></div>'+
+     '<div class="tests"><div class="tests-h">Тесты'+(res&&res.ok?' · '+res.results.filter(r=>r.pass).length+'/'+res.results.length:'')+'</div>'+
+     ex.tests.map((t,i)=>{
+       const r=res&&res.results&&res.results[i];
+       const args=(t.args||[]).map(a=>JSON.stringify(a)).join(', ')+(t.then?' → затем ('+t.then.join(', ')+')':'')+(t.calls?' → '+t.calls.map(c=>c[0]+'()').join(' → '):'')+(t.prop?' → .'+t.prop:'');
+       return '<div class="test'+(r?(r.pass?' pass':' fail'):'')+'"><span class="ts">'+(r?(r.pass?'<svg class="ic sm"><use href="#i-check"/></svg>':'<svg class="ic sm"><use href="#i-x"/></svg>'):(i+1))+'</span>'+
+        '<span>solution('+esc(args)+')</span><span class="tg">'+(r&&!r.pass?'получено <b>'+esc(r.got)+'</b> · ':'')+'ожидается <b>'+esc(JSON.stringify(t.expected))+'</b></span></div>';
+     }).join('')+'</div>'+
+     (res&&res.error?'<div class="console">'+esc(res.error)+'</div>':'')+
+     (res&&res.logs&&res.logs.length?'<div class="console">console: '+esc(res.logs.join('\n'))+'</div>':'');
+  }
+  const fb=L.checked?'<div class="fb '+(L.checked.ok?'ok':'no')+'" id="fb"><span class="fi">'+icon(L.checked.ok?'check':'x','sm')+'</span><div><h4>'+(L.checked.ok?'Верно':'Неверно')+'</h4><p>'+esc(ex.w)+'</p>'+
+    (!L.checked.ok&&L.checked.detail?'<div class="ans">'+esc(L.checked.detail)+'</div>':'')+'</div></div>':'';
+  const hint=L.hint?'<div class="hintbox">'+icon('bulb','sm')+' '+esc(ex.w)+'</div>':'';
+  return '<div class="ex-k"><span class="kt">'+TYPE_LABEL[ex.t]+' · задание '+num+' из '+total+'</span><span class="tag">'+esc(lv.title)+'</span></div>'+
+   '<div class="ex-q">'+esc(ex.q).replace(/\n/g,'<br>')+'</div>'+body+hint+fb+
+   '<div class="lesson-foot" id="foot">'+footHtml()+'</div>';
+}
+function footHtml(){
+  if(L.busy)return '<button class="btn solid" disabled>Выполняется…</button>';
+  if(!L.checked)return '<button class="btn solid" data-act="check">Проверить'+icon('check','sm')+'</button>'+
+   '<button class="btn ghost sm" data-act="hint"'+(L.hint?' disabled':'')+'>'+icon('bulb','sm')+'Подсказка</button>'+
+   '<span class="kbd"><b>Enter</b> проверить'+(currentItem().ex.t==='choice'||currentItem().ex.t==='output'?' · <b>1–4</b> вариант':'')+'</span>';
+  const total=L.mode==='level'?LEVEL_BY[L.id].exs.length:L.items.length;
+  const last=L.step>=total;
+  return (L.checked.ok?'':'<button class="btn ghost sm" data-act="retry">'+icon('refresh','sm')+'Ещё раз</button>')+
+   '<button class="btn solid" data-act="next">'+(last?'Завершить':'Дальше')+icon('arrow','sm')+'</button>'+
+   '<span class="kbd"><b>Enter</b> продолжить</span>';
+}
+function renderEx(){const c=$('exCard');if(c&&L.step>0)c.innerHTML=renderExHtml();}
+function renderFoot(){const f=$('foot');if(f)f.innerHTML=footHtml();}
+function renderDots(){
+  const box=$('dots');if(!box)return;
+  const total=L.mode==='level'?LEVEL_BY[L.id].exs.length:L.items.length;
+  let h='<span class="dot'+(L.step===0?' now':' done')+'" title="Теория"></span>';
+  for(let i=1;i<=total;i++){
+    const r=L.results[i-1];
+    h+='<span class="dot'+(i===L.step?' now':r?(r.ok?' done':' bad'):'')+'"></span>';
+  }
+  box.innerHTML=h;
+}
+function renderLesson(){
+  app.innerHTML=viewLesson();renderDots();
+  const f=app.querySelector('[data-field="answer"]');if(f&&!L.checked)f.focus();
+  bindReveal();
+}
+function viewResult(){
+  if(!L||!L.done)return viewOverview();
+  const d=L.done;const passed=d.score>=60;
+  const r=58,cir=2*Math.PI*r,off=cir*(1-d.score/100);
+  const missed=L.results.map((x,i)=>({x,i})).filter(o=>o.x&&!o.x.ok);
+  let nextBtn='';
+  if(L.mode==='level'){
+    const lv=LEVEL_BY[L.id];
+    const nxt=LEVELS.find(l=>l.track===lv.track&&l.n===lv.n+1);
+    nextBtn=nxt&&passed?'<button class="btn solid" data-act="start" data-id="'+nxt.id+'">Следующий уровень'+icon('arrow','sm')+'</button>':'<a class="btn solid" href="#/levels/'+lv.track+'">К карте уровней</a>';
+  }else nextBtn='<button class="btn solid" data-act="practice">Ещё тренировка'+icon('refresh','sm')+'</button>';
+  return '<div class="view"><div class="wrap result"><div class="card res-card">'+
+   '<svg class="res-ring" viewBox="0 0 132 132"><circle class="bg" cx="66" cy="66" r="58"/><circle class="fg" cx="66" cy="66" r="58" stroke-dasharray="'+cir+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"/><text class="big" x="66" y="64" text-anchor="middle">'+d.score+'%</text><text class="sub" x="66" y="84" text-anchor="middle">ТОЧНОСТЬ</text></svg>'+
+   '<h2>'+(L.mode==='practice'?'Тренировка завершена':passed?'Уровень пройден':'Нужно ещё раз')+'</h2>'+
+   '<p class="sub">'+(L.mode==='practice'?'Ошибки, решённые верно, удалены из банка повторения.':passed?'Следующий уровень открыт. Результат сохранён.':'Для открытия следующего уровня нужно 60%. Разберите ошибки и повторите.')+'</p>'+
+   '<div class="res-stats"><div class="rs"><b class="num">+'+d.gained+'</b><span>опыт</span></div>'+
+   '<div class="rs"><b class="num">'+d.correct+'/'+d.total+'</b><span>верно</span></div>'+
+   '<div class="rs"><b class="num">'+Math.floor(d.secs/60)+':'+String(d.secs%60).padStart(2,'0')+'</b><span>время</span></div>'+
+   '<div class="rs"><b class="num">'+S.streak.n+'</b><span>серия дней</span></div></div>'+
+   '<div class="res-btns">'+nextBtn+
+   (L.mode==='level'?'<button class="btn ghost" data-act="start" data-id="'+L.id+'">'+icon('refresh','sm')+'Повторить</button>':'')+
+   '<a class="btn ghost" href="#/progress">Прогресс</a></div>'+
+   (missed.length?'<div class="miss"><h4>Разбор ошибок</h4>'+missed.map(o=>{
+     const ex=o.x.ex;
+     let ans='';
+     if(ex.t==='choice'||ex.t==='output')ans=ex.o[ex.a];
+     else if(ex.t==='input'||ex.t==='fill')ans=ex.acc[0];
+     else if(ex.t==='order')ans=ex.toks.join(' ');
+     else if(ex.t==='match')ans=ex.pairs.map(p=>p[0]+' — '+p[1]).join('; ');
+     else ans='Все тесты должны проходить';
+     return '<div class="miss-item"><div class="mq">'+esc(ex.q).replace(/\n/g,' ')+'</div><div class="ma">'+esc(ans)+'</div></div>';
+   }).join('')+'</div>':'')+
+   '</div></div></div>';
+}
+const MONTHS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+function viewProgress(){
+  const WEEKS=26;
+  const today=new Date();today.setHours(0,0,0,0);
+  const dow=(today.getDay()+6)%7;
+  const start=new Date(today.getTime()-(dow+(WEEKS-1)*7)*864e5);
+  const cols=[];let total=0,active=0,best=0;
+  for(let w=0;w<WEEKS;w++){
+    const col=[];
+    for(let d=0;d<7;d++){
+      const dt=new Date(start.getTime()+(w*7+d)*864e5);
+      const k=dayKey(dt);const v=S.activity[k]||0;const future=dt>today;
+      if(!future){total+=v;if(v>0)active++;if(v>best)best=v;}
+      col.push({k,v,future,dt});
+    }
+    cols.push(col);
+  }
+  const lvl=v=>v===0?'':v<40?' l1':v<80?' l2':v<140?' l3':' l4';
+  let months='';let prevM=-1;
+  cols.forEach(col=>{const m=col[0].dt.getMonth();months+='<span class="heat-month">'+(m!==prevM?MONTHS[m]:'')+'</span>';prevM=m;});
+  return '<div class="view"><div class="wrap page-head"><span class="kicker">Прогресс</span><h1>Статистика обучения</h1>'+
+   '<p>Опыт, точность и активность по дням. Данные и выбранная тема хранятся локально в браузере.</p></div>'+
+   '<div class="wrap"><div class="stat-grid">'+
+   '<div class="card stat reveal"><div class="sk">Опыт</div><b class="num">'+fmt(S.xp)+'</b><div class="sn">XP за всё время</div></div>'+
+   '<div class="card stat reveal" style="--d:.06s"><div class="sk">Уровни</div><b class="num">'+doneCount()+'/36</b><div class="sn">порог 60%</div></div>'+
+   '<div class="card stat reveal" style="--d:.12s"><div class="sk">Точность</div><b class="num">'+accuracy()+'%</b><div class="sn">средний результат</div></div>'+
+   '<div class="card stat reveal" style="--d:.18s"><div class="sk">Серия</div><b class="num">'+S.streak.n+'</b><div class="sn">дней подряд</div></div></div>'+
+   '<div class="card panel reveal"><div class="panel-h"><h3>Направления</h3><span class="tag">12 уровней каждое</span></div>'+
+   '<div class="dirs">'+TRACKS.map(t=>{const p=trackProgress(t.id);
+     return '<div class="dir"><div class="tp-top"><b>'+esc(t.name)+'</b><span>'+p.done+'/'+p.total+' · '+p.pct+'%</span></div>'+
+     '<div class="bar"><i style="width:'+p.pct+'%"></i></div>'+
+     '<div class="dir-mods">'+t.modules.map((m,mi)=>{
+       const all=LEVELS.filter(l=>l.track===t.id&&l.mod===mi);const dn=all.filter(l=>S.levels[l.id]&&S.levels[l.id].score>=60).length;
+       return '<span class="tag'+(dn===all.length?' dark':'')+'">'+esc(m)+' '+dn+'/'+all.length+'</span>';}).join('')+'</div>'+
+     '<a class="mini" href="#/levels/'+t.id+'">К уровням '+icon('arrow','sm')+'</a></div>';}).join('')+'</div></div>'+
+   '<div class="card panel reveal" style="margin-top:16px;margin-bottom:40px;--d:.08s"><div class="panel-h"><h3>Активность</h3><span class="tag">'+WEEKS+' недель · опыт по дням</span></div>'+
+   '<div class="pstats"><div class="pstat"><b class="num">'+fmt(total)+'</b><span>XP за период</span></div>'+
+   '<div class="pstat"><b class="num">'+active+'</b><span>активных дней</span></div>'+
+   '<div class="pstat"><b class="num">'+fmt(best)+'</b><span>лучший день, XP</span></div></div>'+
+   '<div class="heat-scroll"><div class="heat-wrap"><div class="heat-months">'+months+'</div>'+
+   '<div class="heat-body"><div class="heat-days">'+WD.map(d=>'<span class="heat-day">'+d+'</span>').join('')+'</div>'+
+   '<div class="heat-cols">'+cols.map(col=>'<div class="heat-col">'+col.map(d=>
+     '<div class="heat-cell'+(d.future?' future':lvl(d.v))+'" title="'+d.k+': '+(d.future?'—':d.v+' XP')+'"></div>').join('')+'</div>').join('')+
+   '</div></div></div></div>'+
+   '<div class="heat-legend"><span>меньше</span><span class="heat-cell"></span><span class="heat-cell l1"></span><span class="heat-cell l2"></span><span class="heat-cell l3"></span><span class="heat-cell l4"></span><span>больше</span></div></div>'+
+   '</div></div>';
+}
+
+function bindReveal(){
+  const els=app.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+}
+function route(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const parts=h.split('/');
+  const r=parts[0]||'overview';
+  $('drawer').classList.remove('open');
+  let html='',nav='overview';
+  if(r==='levels'){html=viewLevels(parts[1]||S.lastTrack);nav='levels';}
+  else if(r==='lesson'){
+    const id=parts[1];
+    if(!L||L.id!==id){startLesson(id);return;}
+    html=viewLesson();nav='levels';
+  }
+  else if(r==='practice'&&parts[1]==='run'){if(!L||L.mode!=='practice'){startPractice();return;}html=viewLesson();nav='practice';}
+  else if(r==='practice'){html=viewLevels(S.lastTrack);nav='practice';startPractice();return;}
+  else if(r==='result'){html=viewResult();nav=L&&L.mode==='practice'?'practice':'levels';}
+  else if(r==='progress'){html=viewProgress();nav='progress';}
+  else{html=viewOverview();nav='overview';}
+  app.innerHTML=html;
+  document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===nav));
+  if(r==='lesson'||(r==='practice'&&parts[1]==='run')){renderDots();const f=app.querySelector('[data-field="answer"]');if(f&&!L.checked)f.focus();}
+  bindReveal();
+  window.scrollTo(0,0);
+  syncHeader();
+}
+function syncHeader(bump){
+  $('xpVal').textContent=fmt(S.xp);
+  $('streakVal').textContent=S.streak.n;
+  $('demoTag').classList.toggle('hide',!S.demo);
+  if(bump){const p=$('xpPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');}
+  syncSound();
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const act=el.dataset.act;
+  if(act==='start'){startLesson(el.dataset.id);}
+  else if(act==='continue'){startLesson(nextLevel().id);}
+  else if(act==='track'){searchQ='';filterStatus='all';location.hash='#/levels/'+el.dataset.track;}
+  else if(act==='filter'){filterStatus=el.dataset.status;document.querySelectorAll('[data-act="filter"]').forEach(c=>c.classList.toggle('on',c===el));refreshModules();}
+  else if(act==='practice'){startPractice();}
+  else if(act==='begin'){L.step=1;resetExerciseState();renderLesson();}
+  else if(act==='check'){checkAnswer();}
+  else if(act==='next'){nextStep();}
+  else if(act==='retry'){resetExerciseState();renderEx();renderDots();const f=app.querySelector('[data-field="answer"]');if(f)f.focus();}
+  else if(act==='hint'){L.hint=true;renderEx();}
+  else if(act==='opt'){if(L.checked)return;L.sel=+el.dataset.i;app.querySelectorAll('.opt').forEach((o,i)=>o.classList.toggle('sel',i===L.sel));}
+  else if(act==='token'){if(L.checked)return;const i=+el.dataset.i;if(!L.tokens.includes(i))L.tokens.push(i);renderEx();}
+  else if(act==='untoken'){if(L.checked)return;L.tokens.splice(+el.dataset.pos,1);renderEx();}
+  else if(act==='ml'){if(L.checked)return;L.mLeft=+el.dataset.i;renderEx();}
+  else if(act==='mr'){if(L.checked)return;if(L.mLeft===null){toast('Сначала выберите элемент слева.');return;}L.pairs[L.mLeft]=el.dataset.v;L.mLeft=null;renderEx();}
+  else if(act==='reset-code'){const cur=currentItem();L.code=cur.ex.starter;L.run=null;renderEx();}
+  else if(act==='say'){say(el.dataset.text);}
+  else if(act==='theme'){S.theme=el.dataset.theme;save();syncTheme();toast('Тема: '+THEME_NAME[S.theme]);}
+  else if(act==='toggle-theory'){const th=$('theory');if(th){th.classList.toggle('hide');el.classList.toggle('solid',th.classList.contains('hide'));}}
+  else if(act==='exit'){confirmModal('Выйти из уровня?','Текущие ответы не сохранятся. Пройденные уровни и опыт останутся.','Выйти',()=>{closeModal();const t=L&&L.mode==='level'?LEVEL_BY[L.id].track:S.lastTrack;L=null;location.hash='#/levels/'+t;});}
+  else if(act==='modal-close'){closeModal();}
+  else if(act==='modal-ok'){const fn=modalAction;if(fn)fn();else closeModal();}
+});
+document.addEventListener('input',e=>{
+  const f=e.target.dataset.field;
+  if(f==='search'){searchQ=e.target.value;refreshModules();}
+  else if(f==='answer'&&L){L.draft=e.target.value;if(e.target.classList.contains('blank'))e.target.size=Math.max(8,e.target.value.length+2);}
+  else if(f==='code'&&L){L.code=e.target.value;}
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.field==='sort'){sortBy=e.target.value;refreshModules();}
+});
+document.addEventListener('keydown',e=>{
+  if($('modal').classList.contains('open')){if(e.key==='Escape')closeModal();return;}
+  const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if(e.key==='Enter'&&L&&(location.hash.startsWith('#/lesson')||location.hash==='#/practice/run')){
+    if(e.target.tagName==='TEXTAREA'&&(e.metaKey||e.ctrlKey)){e.preventDefault();L.checked?nextStep():checkAnswer();return;}
+    if(e.target.tagName==='TEXTAREA')return;
+    e.preventDefault();
+    if(L.step===0){L.step=1;resetExerciseState();renderLesson();return;}
+    L.checked?nextStep():checkAnswer();return;
+  }
+  if(!inField&&L&&L.step>0&&!L.checked){
+    const cur=currentItem();
+    if((cur.ex.t==='choice'||cur.ex.t==='output')&&/^[1-9]$/.test(e.key)){
+      const i=+e.key-1;if(i<cur.ex.o.length){L.sel=i;app.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===i));}
+    }
+  }
+  if(e.key==='Escape'&&(location.hash.startsWith('#/lesson')||location.hash==='#/practice/run')){
+    confirmModal('Выйти из уровня?','Текущие ответы не сохранятся.','Выйти',()=>{closeModal();const t=L&&L.mode==='level'?LEVEL_BY[L.id].track:S.lastTrack;L=null;location.hash='#/levels/'+t;});
+  }
+  if(e.key==='Tab'&&e.target.dataset&&e.target.dataset.field==='code'){
+    e.preventDefault();const ta=e.target,s=ta.selectionStart,en=ta.selectionEnd;
+    ta.value=ta.value.slice(0,s)+'  '+ta.value.slice(en);ta.selectionStart=ta.selectionEnd=s+2;L.code=ta.value;
+  }
+});
+$('soundBtn').addEventListener('click',()=>{S.sound=!S.sound;save();syncSound();if(!S.sound&&'speechSynthesis' in window)window.speechSynthesis.cancel();
+  app.querySelectorAll('[data-act="say"]').forEach(b=>b.disabled=!S.sound);
+  toast(S.sound?'Произношение включено.':'Произношение выключено.');});
+$('menuBtn').addEventListener('click',()=>$('drawer').classList.toggle('open'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeunload',save);
+if('speechSynthesis' in window)window.speechSynthesis.getVoices();
+
+syncTheme();
+syncHeader();
+if(!location.hash)location.hash='#/overview';else route();
+})();
+</script>
+<script src="js/resources.js"></script>
+</body>
+</html>
